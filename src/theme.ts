@@ -6,7 +6,7 @@ import overlays from "./styles/overlays.module.css";
 import settings from "./styles/settings.module.css";
 import pages from "./styles/pages.module.css";
 
-// Safari pans the visual viewport for the keyboard without shrinking the page's 100dvh layout.
+// Some keyboards resize the page; others only shrink the visual viewport.
 function followKeyboard() {
   const viewport = window.visualViewport;
   if (!viewport) return;
@@ -19,9 +19,18 @@ function followKeyboard() {
   };
   const measure = () => {
     frame = 0;
-    // Leave pinch zoom, address bar changes and browsers that resize the layout alone.
-    if (Math.abs(viewport.scale - 1) > 0.01 || root.clientHeight - viewport.height < 150) {
+    const zoomed = Math.abs(viewport.scale - 1) > 0.01;
+    if (zoomed || root.clientHeight - viewport.height < 150) {
       if (root.hasAttribute("data-linear-keyboard")) clear();
+      // Duo Safari pans the document even after resizing it for the keyboard.
+      // Roam scrolls the transcript inside the frame, never the document.
+      if (
+        !zoomed &&
+        window.scrollY > 0 &&
+        document.querySelector("[data-main-foot] [data-composer][data-keyboard-up] [data-message]:focus")
+      ) {
+        window.scrollTo(window.scrollX, 0);
+      }
       return;
     }
     root.style.setProperty("--linear-visible-height", `${viewport.height}px`);
@@ -35,10 +44,12 @@ function followKeyboard() {
   viewport.addEventListener("resize", schedule);
   viewport.addEventListener("scroll", schedule);
   window.addEventListener("resize", schedule);
+  window.addEventListener("scroll", schedule);
   return () => {
     viewport.removeEventListener("resize", schedule);
     viewport.removeEventListener("scroll", schedule);
     window.removeEventListener("resize", schedule);
+    window.removeEventListener("scroll", schedule);
     cancelAnimationFrame(frame);
     clear();
   };

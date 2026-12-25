@@ -1029,6 +1029,20 @@ html:root.linear {
   }
 }
 
+/* A foldable can report a fine pointer even while its software keyboard is open. */
+@media (pointer: coarse) and (max-width: 68rem) {
+  .linear [data-main-foot]:has([data-composer][data-keyboard-up] [data-message]:focus) {
+    padding-block-end: 0;
+  }
+
+  .linear
+    [data-main-foot]
+    [data-composer][data-keyboard-up]:has([data-message]:focus)
+    [data-composer-footer]:has(> [data-linear-settings]:first-child + [data-linear-usage]:last-child) {
+    display: none;
+  }
+}
+
 .linear[data-linear-keyboard] [data-frame]:has([data-coding-app] [data-composer-field]:focus-within) {
   position: fixed;
   inset-inline: 0;
