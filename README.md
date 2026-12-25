@@ -1,6 +1,6 @@
 # Linear theme
 
-![Pi Roam with the Linear theme on desktop in light mode and mobile in dark mode](preview.png)
+![Pi Roam with the Linear theme on desktop in light mode and mobile in dark mode](assets/preview.png)
 
 ## Getting Started
 
