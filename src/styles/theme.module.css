@@ -1,1062 +1,1100 @@
 /* Roam sets color-scheme on the root for both explicit themes and System. */
 html:root.linear {
-	--primitive-font-family-sans-serif: Inter, "Adwaita Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-	--semantic-font-family-ui: var(--primitive-font-family-sans-serif);
-	--semantic-font-family-prose: var(--primitive-font-family-sans-serif);
-	--semantic-typography-ui-primary-font-size: 0.875rem;
-	--semantic-typography-ui-label-font-size: 0.875rem;
-	--semantic-typography-ui-secondary-font-size: 0.8125rem;
-	--semantic-typography-ui-lead-font-size: 1rem;
-	--semantic-typography-prose-primary-font-size: 0.9375rem;
-	--semantic-typography-prose-primary-line-height: 1.6;
-	--semantic-typography-ui-primary-letter-spacing: -0.01em;
-	--semantic-typography-ui-secondary-letter-spacing: -0.006em;
-	--semantic-font-weight-ui-selected: 550;
-	--semantic-dimension-radius-small: 0.3125rem;
-	--semantic-dimension-radius-large: 0.625rem;
+  --primitive-font-family-sans-serif:
+    Inter, "Adwaita Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --semantic-font-family-ui: var(--primitive-font-family-sans-serif);
+  --semantic-font-family-prose: var(--primitive-font-family-sans-serif);
+  --semantic-typography-ui-primary-font-size: 0.875rem;
+  --semantic-typography-ui-label-font-size: 0.875rem;
+  --semantic-typography-ui-secondary-font-size: 0.8125rem;
+  --semantic-typography-ui-lead-font-size: 1rem;
+  --semantic-typography-prose-primary-font-size: 0.9375rem;
+  --semantic-typography-prose-primary-line-height: 1.6;
+  --semantic-typography-ui-primary-letter-spacing: -0.01em;
+  --semantic-typography-ui-secondary-letter-spacing: -0.006em;
+  --semantic-font-weight-ui-selected: 550;
+  --semantic-dimension-radius-small: 0.3125rem;
+  --semantic-dimension-radius-large: 0.625rem;
 }
 
 @supports (color: light-dark(white, black)) {
-	@media not (forced-colors: active) {
-		html:root.linear {
-			--linear-accent: light-dark(#46464a, #ceced0);
-			--linear-tint: light-dark(#e1e1e2, #353537);
-			--linear-float: light-dark(#fff, #272729);
-			--linear-hairline: light-dark(#e8e8e9, #313133);
-			--linear-edge: light-dark(#e5e5e6, #404044);
-			--linear-shadow: light-dark(#17171a0c, #0004);
-			--linear-editor-focus: light-dark(#96969e, #80818b);
-			--linear-tab-track: light-dark(#eaeaec, #242426);
-			--linear-tab-hover: light-dark(#f3f3f4, #2d2d30);
-			--linear-tab-selected: light-dark(#fff, #39393d);
-			--linear-tab-divider: light-dark(#cacacf, #49494d);
-			--linear-quote-rule: light-dark(#c4c4c8, #606064);
-			--linear-control-shadow: 0 1px 2px var(--linear-shadow);
-			--linear-raised: 0 0 0 1px var(--linear-shadow), var(--linear-control-shadow);
-			scrollbar-color: light-dark(#a7a7ac, #696970) transparent;
+  @media not (forced-colors: active) {
+    html:root.linear {
+      --linear-accent: light-dark(#46464a, #ceced0);
+      --linear-tint: light-dark(#e1e1e2, #353537);
+      --linear-float: light-dark(#fff, #272729);
+      --linear-hairline: light-dark(#e8e8e9, #313133);
+      --linear-edge: light-dark(#e5e5e6, #404044);
+      --linear-shadow: light-dark(#17171a0c, #0004);
+      --linear-editor-focus: light-dark(#96969e, #80818b);
+      --linear-tab-track: light-dark(#eaeaec, #242426);
+      --linear-tab-hover: light-dark(#f3f3f4, #2d2d30);
+      --linear-tab-selected: light-dark(#fff, #39393d);
+      --linear-tab-divider: light-dark(#cacacf, #49494d);
+      --linear-quote-rule: light-dark(#c4c4c8, #606064);
+      --linear-control-shadow: 0 1px 2px var(--linear-shadow);
+      --linear-raised: 0 0 0 1px var(--linear-shadow), var(--linear-control-shadow);
+      scrollbar-color: light-dark(#a7a7ac, #696970) transparent;
 
-			--semantic-color-background-canvas: light-dark(#f9f9fa, #1d1d1f);
-			--semantic-color-background-surface: light-dark(#efeff0, #161618);
-			--semantic-color-background-fill-secondary: light-dark(#f0f0f1, #2b2b2d);
-			--semantic-color-background-fill-secondary-hover: light-dark(#ebecf0, #2b2c33);
-			--semantic-color-background-fill-secondary-active: light-dark(#e2e4ea, #33343c);
-			--semantic-color-background-fill-ghost-neutral-hover: light-dark(#24263b0c, #eceeff0e);
-			--semantic-color-background-fill-ghost-neutral-active: light-dark(#24263b15, #eceeff19);
-			--semantic-color-background-fill-ghost-hover: light-dark(#1515170b, #ffffff10);
-			--semantic-color-background-fill-ghost-active: light-dark(#15151714, #ffffff19);
-			--semantic-color-text-primary: light-dark(#202022, #ebebec);
-			--semantic-color-text-secondary: light-dark(#5b5b5f, #aaaab0);
-			--semantic-color-text-on-secondary-fill: light-dark(#50525d, #c8cad2);
-			--semantic-color-border-primary: light-dark(#91939e, #70727f);
-			--semantic-color-border-secondary: var(--linear-hairline);
-			--semantic-color-border-edge: light-dark(#181b321c, #eff0ff20);
-			--semantic-shadow-popup: 0 0 0 1px var(--linear-shadow), 0 2px 5px var(--linear-shadow), 0 8px 24px var(--linear-shadow);
-			--linear-modal-shadow: 0 3px 8px var(--linear-shadow), 0 18px 56px light-dark(#12121c1a, #0006);
-			--semantic-shadow-sticky: 0 2px 8px var(--linear-shadow);
+      --semantic-color-background-canvas: light-dark(#f9f9fa, #1d1d1f);
+      --semantic-color-background-surface: light-dark(#efeff0, #161618);
+      --semantic-color-background-fill-secondary: light-dark(#f0f0f1, #2b2b2d);
+      --semantic-color-background-fill-secondary-hover: light-dark(#ebecf0, #2b2c33);
+      --semantic-color-background-fill-secondary-active: light-dark(#e2e4ea, #33343c);
+      --semantic-color-background-fill-ghost-neutral-hover: light-dark(#24263b0c, #eceeff0e);
+      --semantic-color-background-fill-ghost-neutral-active: light-dark(#24263b15, #eceeff19);
+      --semantic-color-background-fill-ghost-hover: light-dark(#1515170b, #ffffff10);
+      --semantic-color-background-fill-ghost-active: light-dark(#15151714, #ffffff19);
+      --semantic-color-text-primary: light-dark(#202022, #ebebec);
+      --semantic-color-text-secondary: light-dark(#5b5b5f, #aaaab0);
+      --semantic-color-text-on-secondary-fill: light-dark(#50525d, #c8cad2);
+      --semantic-color-border-primary: light-dark(#91939e, #70727f);
+      --semantic-color-border-secondary: var(--linear-hairline);
+      --semantic-color-border-edge: light-dark(#181b321c, #eff0ff20);
+      --semantic-shadow-popup:
+        0 0 0 1px var(--linear-shadow), 0 2px 5px var(--linear-shadow), 0 8px 24px var(--linear-shadow);
+      --linear-modal-shadow: 0 3px 8px var(--linear-shadow), 0 18px 56px light-dark(#12121c1a, #0006);
+      --semantic-shadow-sticky: 0 2px 8px var(--linear-shadow);
 
-			--semantic-color-background-fill-primary: #605bcf;
-			--semantic-color-background-fill-primary-hover: #544fc0;
-			--semantic-color-background-fill-primary-active: #4945ab;
-			--semantic-color-background-fill-selected: #6863d8;
-			--semantic-color-background-fill-selected-hover: #605bcf;
-			--semantic-color-background-fill-selected-active: #544fc0;
-			--semantic-color-icon-on-selected-fill: white;
-			--semantic-color-background-fill-secondary-information: var(--linear-tint);
-			--semantic-color-text-on-secondary-fill-information: var(--linear-accent);
-			--semantic-color-text-link: light-dark(#454ba8, #b8beff);
-			--semantic-color-text-information: var(--linear-accent);
-			--semantic-color-border-information: var(--linear-accent);
-			--semantic-color-focus-ring: light-dark(#575bc7, #a8afff);
-			--semantic-color-focus-halo: light-dark(#6460da55, #a5a1ff77);
-		}
+      --semantic-color-background-fill-primary: #605bcf;
+      --semantic-color-background-fill-primary-hover: #544fc0;
+      --semantic-color-background-fill-primary-active: #4945ab;
+      --semantic-color-background-fill-selected: #6863d8;
+      --semantic-color-background-fill-selected-hover: #605bcf;
+      --semantic-color-background-fill-selected-active: #544fc0;
+      --semantic-color-icon-on-selected-fill: white;
+      --semantic-color-background-fill-secondary-information: var(--linear-tint);
+      --semantic-color-text-on-secondary-fill-information: var(--linear-accent);
+      --semantic-color-text-link: light-dark(#454ba8, #b8beff);
+      --semantic-color-text-information: var(--linear-accent);
+      --semantic-color-border-information: var(--linear-accent);
+      --semantic-color-focus-ring: light-dark(#575bc7, #a8afff);
+      --semantic-color-focus-halo: light-dark(#6460da55, #a5a1ff77);
+    }
 
-		.linear [data-coding-app] {
-			background: var(--semantic-color-background-surface);
-		}
+    .linear [data-coding-app] {
+      background: var(--semantic-color-background-surface);
+    }
 
-		.linear :is([data-coding-sidebar], [data-coding-drawer-kept]) {
-			--semantic-color-background-canvas: var(--semantic-color-background-surface);
-			--semantic-color-background-fill-ghost-neutral-active: var(--linear-tint);
-			--semantic-color-border-secondary: transparent;
-			background: var(--semantic-color-background-surface);
-		}
+    .linear :is([data-coding-sidebar], [data-coding-drawer-kept]) {
+      --semantic-color-background-canvas: var(--semantic-color-background-surface);
+      --semantic-color-background-fill-ghost-neutral-active: var(--linear-tint);
+      --semantic-color-border-secondary: transparent;
+      background: var(--semantic-color-background-surface);
+    }
 
-		.linear [data-coding-splitter]:not(:hover, :focus-visible) {
-			background: transparent;
-		}
+    .linear [data-coding-splitter]:not(:hover, :focus-visible) {
+      background: transparent;
+    }
 
-		.linear [data-coding-app] > main {
-			background: var(--semantic-color-background-canvas);
-		}
+    .linear [data-coding-app] > main {
+      background: var(--semantic-color-background-canvas);
+    }
 
-		.linear [data-coding-app="desktop"] > main {
-			box-shadow: 0 0 0 1px var(--linear-shadow), 0 2px 3px var(--linear-shadow);
-		}
+    .linear [data-coding-app="desktop"] > main {
+      box-shadow:
+        0 0 0 1px var(--linear-shadow),
+        0 2px 3px var(--linear-shadow);
+    }
 
-		.linear [data-coding-start] {
-			background: linear-gradient(var(--semantic-color-background-canvas), var(--semantic-color-background-surface));
-		}
+    .linear [data-coding-start] {
+      background: linear-gradient(var(--semantic-color-background-canvas), var(--semantic-color-background-surface));
+    }
 
-		.linear [data-coding-title-row]:has(+ [data-coding-start]) {
-			box-shadow: inset 0 -1px var(--linear-shadow);
-		}
+    .linear [data-coding-title-row]:has(+ [data-coding-start]) {
+      box-shadow: inset 0 -1px var(--linear-shadow);
+    }
 
-		.linear :is([data-account], [data-coding-new], [data-composer-send], [data-providers-model-trigger]) {
-			color: var(--linear-accent);
-		}
+    .linear :is([data-account], [data-coding-new], [data-composer-send], [data-providers-model-trigger]) {
+      color: var(--linear-accent);
+    }
 
-		.linear :is([data-coding-row], [data-coding-thing])[data-active] [data-coding-row-name] {
-			color: var(--semantic-color-text-primary);
-		}
+    .linear :is([data-coding-row], [data-coding-thing])[data-active] [data-coding-row-name] {
+      color: var(--semantic-color-text-primary);
+    }
 
-		.linear [data-transcript-user="own"] {
-			--semantic-color-background-fill-secondary: light-dark(#ececee, #303033);
-		}
+    .linear [data-transcript-user="own"] {
+      --semantic-color-background-fill-secondary: light-dark(#ececee, #303033);
+    }
 
-		.linear [data-composer-field],
-		.linear [data-composer-below] [data-onboarding-show-around],
-		.linear [data-composer-send] {
-			background: var(--linear-float);
-			border: 1px solid var(--linear-edge);
-			box-shadow: var(--linear-control-shadow);
-		}
+    .linear [data-composer-field],
+    .linear [data-composer-below] [data-onboarding-show-around],
+    .linear [data-composer-send] {
+      background: var(--linear-float);
+      border: 1px solid var(--linear-edge);
+      box-shadow: var(--linear-control-shadow);
+    }
 
-		.linear [data-composer-send] {
-			border-radius: 50%;
-		}
+    .linear [data-composer-send] {
+      border-radius: 50%;
+    }
 
-		.linear [data-composer-send]:enabled:hover,
-		.linear [data-composer-below] [data-onboarding-show-around]:hover {
-			background-color: var(--semantic-color-background-fill-secondary);
-		}
+    .linear [data-composer-send]:enabled:hover,
+    .linear [data-composer-below] [data-onboarding-show-around]:hover {
+      background-color: var(--semantic-color-background-fill-secondary);
+    }
 
-		.linear [data-composer-field]:focus-within {
-			border-color: var(--linear-editor-focus);
-		}
-	}
+    .linear [data-composer-field]:focus-within {
+      border-color: var(--linear-editor-focus);
+    }
+  }
 }
 
 .linear [data-coding-sidebar]:not([data-collapsed]) {
-	/* Session titles share a line with time and actions. Keep manual resizing authoritative. */
-	--rail-width: clamp(15.25rem, 18vw, 18.25rem);
-	--rail-inset: 0.75rem;
-	--rail-row-start: 0.5rem;
+  /* Session titles share a line with time and actions. Keep manual resizing authoritative. */
+  --rail-width: clamp(15.25rem, 18vw, 18.25rem);
+  --rail-inset: 0.75rem;
+  --rail-row-start: 0.5rem;
 }
 
 .linear [data-coding-app="desktop"] > main {
-	margin: 0.5rem 0.5rem 0.5rem 0;
-	border-radius: 0.75rem;
-	overflow: clip;
+  margin: 0.5rem 0.5rem 0.5rem 0;
+  border-radius: 0.75rem;
+  overflow: clip;
 }
 
 .linear [data-coding-sidebar]:not([data-collapsed]) [data-coding-rail] {
-	padding-block-start: 0.375rem;
-	gap: 0.5rem;
-	--semantic-typography-ui-primary: var(--semantic-typography-ui-secondary);
-	--semantic-dimension-size-icon: 1rem;
-	--semantic-dimension-size-medium: 1.75rem;
-	--semantic-dimension-radius-small: 0.4375rem;
+  padding-block-start: 0.375rem;
+  gap: 0.5rem;
+  --semantic-typography-ui-primary: var(--semantic-typography-ui-secondary);
+  --semantic-dimension-size-icon: 1rem;
+  --semantic-dimension-size-medium: 1.75rem;
+  --semantic-dimension-radius-small: 0.4375rem;
 }
 
 .linear [data-coding-rail] {
-	--semantic-font-weight-ui-selected: 400;
+  --semantic-font-weight-ui-selected: 400;
 }
 
 .linear [data-coding-rail] [data-coding-row-name],
 .linear [data-pane-title],
 .linear [data-account],
 .linear [data-coding-strip] [role="tab"] {
-	font-size: var(--semantic-typography-ui-secondary-font-size);
-	font-weight: 400;
+  font-size: var(--semantic-typography-ui-secondary-font-size);
+  font-weight: 400;
 }
 
 .linear [data-bar="row"]:has([data-coding-app="desktop"]) {
-	--row-height: var(--titlebar-area-height, 2.75rem);
+  --row-height: var(--titlebar-area-height, 2.75rem);
 }
 
 .linear [data-bar="row"]:has([data-coding-app="desktop"]) > [data-top-bar="row"]:not([data-framed-bar]) {
-	margin-block-start: 0.5rem;
-	padding-inline-end: 1.5rem;
+  margin-block-start: 0.5rem;
+  padding-inline-end: 1.5rem;
 }
 
 .linear [data-coding-start] {
-	--semantic-dimension-size-max-width-content-medium: 42.5rem;
-	position: relative;
+  --semantic-dimension-size-max-width-content-medium: 42.5rem;
+  position: relative;
 }
 
 .linear [data-coding-start-composer] > div:has(> h2) {
-	position: relative;
+  position: relative;
 }
 
 .linear [data-coding-start-composer] h2 {
-	font-size: 0.875rem;
-	font-weight: 550;
-	line-height: 1.4;
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.4;
 }
 
 .linear [data-coding-start-composer] [data-coding-start-places] {
-	margin-block-start: 0;
+  margin-block-start: 0;
 }
 
 .linear [data-coding-start-composer] > div:has(> h2) > svg {
-	position: absolute;
-	inset-block-end: -1.5rem;
-	width: 14rem;
-	height: 14rem;
-	filter: grayscale(1);
-	opacity: 0.06;
-	mask-image: linear-gradient(black, transparent);
-	pointer-events: none;
+  position: absolute;
+  inset-block-end: -1.5rem;
+  width: 14rem;
+  height: 14rem;
+  filter: grayscale(1);
+  opacity: 0.06;
+  mask-image: linear-gradient(black, transparent);
+  pointer-events: none;
 }
 
 /* Preserve native touch placement when the virtual keyboard takes half the view. */
 @media not ((pointer: coarse) and (not (any-pointer: fine))) {
-	.linear [data-coding-start] > div {
-		padding-block-start: max(1.5rem, 50cqb - 9rem);
-	}
+  .linear [data-coding-start] > div {
+    padding-block-start: max(1.5rem, 50cqb - 9rem);
+  }
 }
 
 .linear [data-transcript-markdown] :is(h1, h2, h3, h4) {
-	font-weight: 600;
-	letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 .linear [data-transcript-user] {
-	--semantic-dimension-radius-small: 0.75rem;
-	--semantic-typography-ui-primary: var(--semantic-typography-prose-primary);
+  --semantic-dimension-radius-small: 0.75rem;
+  --semantic-typography-ui-primary: var(--semantic-typography-prose-primary);
 }
 
 /* Share the editor line while the draft fits. Extra controls retain their native toolbar. */
 .linear [data-composer-field] {
-	--linear-action: 40px;
-	--linear-indent: 4px;
-	border-radius: 1rem;
-	padding: 0.3125rem;
-	gap: 0.25rem;
+  --linear-action: 40px;
+  --linear-indent: 4px;
+  border-radius: 1rem;
+  padding: 0.3125rem;
+  gap: 0.25rem;
 }
 
 .linear [data-composer-field] [data-message] {
-	font-size: 0.9375rem;
-	line-height: 1.45;
+  font-size: 0.9375rem;
+  line-height: 1.45;
 }
 
 .linear [data-composer-field] :is([data-composer-attach], [data-composer-send], [data-composer-stop]) {
-	min-inline-size: var(--linear-action);
-	min-block-size: var(--linear-action);
+  min-inline-size: var(--linear-action);
+  min-block-size: var(--linear-action);
 }
 
-.linear [data-composer-field]:not([data-linear-expanded]):has([data-composer-attach]):has([data-composer-send], [data-composer-stop]):not(:has(button:not([data-composer-attach], [data-composer-send], [data-composer-stop]))) {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	align-items: center;
-	gap: 0;
+.linear
+  [data-composer-field]:not([data-linear-expanded]):has([data-composer-attach]):has(
+    [data-composer-send],
+    [data-composer-stop]
+  ):not(:has(button:not([data-composer-attach], [data-composer-send], [data-composer-stop]))) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
 
-	& > :has([data-message]) {
-		grid-area: 1 / 1;
-		min-inline-size: 0;
-		margin-inline: var(--linear-action);
-	}
+  & > :has([data-message]) {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+    margin-inline: var(--linear-action);
+  }
 
-	& [data-message] {
-		padding-inline: var(--linear-indent);
-	}
+  & [data-message] {
+    padding-inline: var(--linear-indent);
+  }
 
-	& [data-message][data-empty]::before {
-		inset-inline: var(--linear-indent);
-	}
+  & [data-message][data-empty]::before {
+    inset-inline: var(--linear-indent);
+  }
 
-	& > :has([data-composer-attach]) {
-		grid-area: 1 / 1;
-		pointer-events: none;
-	}
+  & > :has([data-composer-attach]) {
+    grid-area: 1 / 1;
+    pointer-events: none;
+  }
 
-	& :is([data-composer-attach], [data-composer-send], [data-composer-stop]) {
-		pointer-events: auto;
-	}
+  & :is([data-composer-attach], [data-composer-send], [data-composer-stop]) {
+    pointer-events: auto;
+  }
 }
 
 @media (forced-colors: none) {
-	.linear [data-composer-field] [data-composer-send]:disabled {
-		border-color: transparent;
-		box-shadow: none;
-	}
+  .linear [data-composer-field] [data-composer-send]:disabled {
+    border-color: transparent;
+    box-shadow: none;
+  }
 
-	.linear [data-composer-field] [data-composer-send]:enabled {
-		color: var(--semantic-color-background-canvas);
-		background: var(--semantic-color-text-primary);
-		border: 3px solid var(--linear-float);
-		box-shadow: none;
-	}
+  .linear [data-composer-field] [data-composer-send]:enabled {
+    color: var(--semantic-color-background-canvas);
+    background: var(--semantic-color-text-primary);
+    border: 3px solid var(--linear-float);
+    box-shadow: none;
+  }
 }
 
 .linear [data-composer-below] [data-onboarding-show-around] {
-	font-size: 0.8125rem;
-	font-weight: 500;
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
 .linear [data-composer] {
-	row-gap: 0.25rem;
+  row-gap: 0.25rem;
 }
 
 .linear [data-composer-footer] {
-	align-items: center;
-	flex-wrap: wrap;
-	margin: 0;
-	padding: 0 0.5rem;
-	gap: 0.25rem 0.75rem;
-	min-block-size: 2rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0 0.5rem;
+  gap: 0.25rem 0.75rem;
+  min-block-size: 2rem;
 }
 
 @media (pointer: coarse), (max-width: 48rem) {
-	.linear [data-composer-field] {
-		--linear-action: 44px;
-		padding: 0.1875rem;
-	}
+  .linear [data-composer-field] {
+    --linear-action: 44px;
+    padding: 0.1875rem;
+  }
 
-	.linear [data-composer-field] [data-message] {
-		font-size: max(1rem, 16px);
-		line-height: 1.4;
-	}
+  .linear [data-composer-field] [data-message] {
+    font-size: max(1rem, 16px);
+    line-height: 1.4;
+  }
 }
 
 .linear [data-composer-below]:not(:has(> * > :not([data-linear-measure]))) {
-	display: none;
+  display: none;
 }
 
 /* The location picker is the context for a new session. Reuse the actual picker, including its keyboard support. */
 @media (min-width: 64rem) and (min-height: 32rem) and (not (pointer: coarse)) {
-	.linear [data-coding-app="desktop"] [data-coding-title-row]:has(+ [data-coding-start] [data-coding-start-composer]) {
-		block-size: 0;
-	}
+  .linear [data-coding-app="desktop"] [data-coding-title-row]:has(+ [data-coding-start] [data-coding-start-composer]) {
+    block-size: 0;
+  }
 
-	.linear [data-coding-start]:has([data-coding-start-composer]) {
-		padding-block-start: 0;
-		background-image: linear-gradient(transparent calc(2.75rem - 1px), var(--linear-shadow) calc(2.75rem - 1px), var(--linear-shadow) 2.75rem, transparent 2.75rem), linear-gradient(var(--semantic-color-background-canvas), var(--semantic-color-background-surface));
-	}
+  .linear [data-coding-start]:has([data-coding-start-composer]) {
+    padding-block-start: 0;
+    background-image:
+      linear-gradient(
+        transparent calc(2.75rem - 1px),
+        var(--linear-shadow) calc(2.75rem - 1px),
+        var(--linear-shadow) 2.75rem,
+        transparent 2.75rem
+      ),
+      linear-gradient(var(--semantic-color-background-canvas), var(--semantic-color-background-surface));
+  }
 
-	.linear [data-coding-start-composer] > div:has(> h2) {
-		position: static;
-	}
+  .linear [data-coding-start-composer] > div:has(> h2) {
+    position: static;
+  }
 
-	.linear [data-coding-start-composer] h2 {
-		position: absolute;
-		clip-path: inset(50%);
-		inline-size: 1px;
-		block-size: 1px;
-		overflow: hidden;
-	}
+  .linear [data-coding-start-composer] h2 {
+    position: absolute;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+  }
 
-	.linear [data-coding-start-composer] [data-coding-start-places] {
-		position: absolute;
-		inset: 0 auto auto 1.25rem;
-		justify-content: flex-start;
-		min-block-size: 2.75rem;
-		inline-size: calc(100% - 15rem);
-	}
+  .linear [data-coding-start-composer] [data-coding-start-places] {
+    position: absolute;
+    inset: 0 auto auto 1.25rem;
+    justify-content: flex-start;
+    min-block-size: 2.75rem;
+    inline-size: calc(100% - 15rem);
+  }
 
-	.linear [data-coding-start-composer] > div:has(> h2) > svg {
-		position: static;
-		margin-block-start: -14rem;
-	}
+  .linear [data-coding-start-composer] > div:has(> h2) > svg {
+    position: static;
+    margin-block-start: -14rem;
+  }
 
-	.linear [data-coding-start] > div {
-		padding-block-start: 0;
-	}
+  .linear [data-coding-start] > div {
+    padding-block-start: 0;
+  }
 
-	.linear [data-coding-start-composer] {
-		padding-block-start: max(5rem, 50cqb - 4.75rem);
-	}
+  .linear [data-coding-start-composer] {
+    padding-block-start: max(5rem, 50cqb - 4.75rem);
+  }
 }
 
 /* The native New action and its menu stay together. Only arrange them across from Home if both exist. */
 .linear [data-linear-home] {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	min-inline-size: 0;
-	color: var(--semantic-color-text-primary);
-	text-decoration: none;
-	font: 500 0.875rem/1.4 var(--semantic-font-family-ui);
-	letter-spacing: -0.02em;
-	padding-inline: 0.5rem;
-	min-block-size: 2rem;
-	border-radius: 0.4375rem;
-	justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  color: var(--semantic-color-text-primary);
+  text-decoration: none;
+  font: 500 0.875rem/1.4 var(--semantic-font-family-ui);
+  letter-spacing: -0.02em;
+  padding-inline: 0.5rem;
+  min-block-size: 2rem;
+  border-radius: 0.4375rem;
+  justify-self: start;
 }
 
 .linear [data-linear-home] span {
-	overflow: hidden;
-	white-space: nowrap;
-	text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .linear [data-linear-home] svg {
-	flex: none;
+  flex: none;
 }
 
 .linear [data-coding-rail-actions]:has([data-linear-home]) {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
-	align-items: center;
-	gap: 0.625rem 0.25rem;
-	position: sticky;
-	inset-block-start: 0;
-	z-index: 4;
-	padding-block: 0.25rem 0.5rem;
-	background: var(--semantic-color-background-surface);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+  align-items: center;
+  gap: 0.625rem 0.25rem;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 4;
+  padding-block: 0.25rem 0.5rem;
+  background: var(--semantic-color-background-surface);
 }
 
 .linear [data-coding-rail-actions] > [data-linear-home] {
-	grid-area: 1 / 1;
+  grid-area: 1 / 1;
 }
 
 .linear [data-coding-rail-actions] > :has(> [data-coding-new]) {
-	grid-area: 1 / 2;
-	max-inline-size: 100%;
-	padding-inline-end: 0;
-	gap: 0;
-	background: var(--linear-float);
-	box-shadow: var(--linear-raised);
-	border-radius: 0.5rem;
+  grid-area: 1 / 2;
+  max-inline-size: 100%;
+  padding-inline-end: 0;
+  gap: 0;
+  background: var(--linear-float);
+  box-shadow: var(--linear-raised);
+  border-radius: 0.5rem;
 }
 
 /* The plus has less visual weight than the label. Move space from the icon gap to the divider. */
 .linear [data-coding-rail-actions] [data-coding-new][data-icon-start] {
-	padding-inline: 0.3125rem 0.9375rem;
-	gap: 0.25rem;
+  padding-inline: 0.3125rem 0.9375rem;
+  gap: 0.25rem;
 }
 
 .linear [data-coding-rail-actions] > [data-command-menu-button] {
-	grid-column: 1 / -1;
-	inline-size: 100%;
-	min-block-size: 2rem;
-	border-radius: 0.5rem;
-	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  min-block-size: 2rem;
+  border-radius: 0.5rem;
+  background: var(--semantic-color-background-fill-ghost-neutral-hover);
 }
 
 .linear [data-linear-home]:hover,
 .linear [data-coding-rail-actions] > [data-command-menu-button]:hover,
 .linear [data-coding-rail-actions] > :has(> [data-coding-new]):hover {
-	background: var(--semantic-color-background-fill-ghost-neutral-active);
+  background: var(--semantic-color-background-fill-ghost-neutral-active);
 }
 
-.linear :is([data-coding-sidebar]:not([data-collapsed]), [data-coding-drawer-kept]):has([data-linear-home]) [data-coding-pi-mark],
+.linear
+  :is([data-coding-sidebar]:not([data-collapsed]), [data-coding-drawer-kept]):has([data-linear-home])
+  [data-coding-pi-mark],
 .linear :is([data-coding-sidebar], [data-coding-drawer-kept]):has([data-linear-workspace]) [data-coding-things-switch] {
-	display: none;
+  display: none;
 }
 
 .linear [data-linear-workspace] {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.25rem;
-	min-block-size: 1.75rem;
-	padding-inline: var(--rail-row-start) 0.25rem;
-	color: var(--semantic-color-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  min-block-size: 1.75rem;
+  padding-inline: var(--rail-row-start) 0.25rem;
+  color: var(--semantic-color-text-secondary);
 }
 
 .linear [data-linear-workspace] h3,
 .linear [data-coding-pinned-label] {
-	margin: 0;
-	font: 450 0.75rem/1.4 var(--semantic-font-family-ui);
+  margin: 0;
+  font: 450 0.75rem/1.4 var(--semantic-font-family-ui);
 }
 
 .linear [data-linear-workspace] select {
-	min-inline-size: 0;
-	padding: 0.25rem;
-	border-radius: 0.375rem;
-	font: 450 0.75rem/1.4 var(--semantic-font-family-ui);
-	color: inherit;
-	border: none;
-	background-color: transparent;
-	cursor: pointer;
+  min-inline-size: 0;
+  padding: 0.25rem;
+  border-radius: 0.375rem;
+  font: 450 0.75rem/1.4 var(--semantic-font-family-ui);
+  color: inherit;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
 }
 
 .linear [data-linear-workspace] select:hover {
-	background-color: var(--semantic-color-background-fill-ghost-neutral-hover);
+  background-color: var(--semantic-color-background-fill-ghost-neutral-hover);
 }
 
 .linear [data-linear-workspace] option {
-	background: var(--semantic-color-background-canvas);
+  background: var(--semantic-color-background-canvas);
 }
 
 .linear [data-coding-archive] {
-	margin-block-start: 1rem;
+  margin-block-start: 1rem;
 }
 
 .linear [data-coding-sidebar] [data-coding-rail-foot] {
-	padding-block-start: 0.5rem;
+  padding-block-start: 0.5rem;
 }
 
 /* Center the original tabs and overflow menu on the same axis as the window controls.
  * The host supplies the clear space at the ends; keep it when the row is shared. */
 .linear [data-pane-tabs] {
-	align-items: center;
-	min-block-size: var(--tab-height);
-	padding-inline: 0.5rem;
-	background: var(--semantic-color-background-canvas);
+  align-items: center;
+  min-block-size: var(--tab-height);
+  padding-inline: 0.5rem;
+  background: var(--semantic-color-background-canvas);
 }
 
 .linear [data-title-row="up"] [data-pane-tabs][data-top-band] {
-	padding-block: 0;
-	padding-left: max(0.5rem, var(--band-clear-left, 0px));
-	padding-right: max(0.5rem, var(--band-clear-right, 0px));
+  padding-block: 0;
+  padding-left: max(0.5rem, var(--band-clear-left, 0px));
+  padding-right: max(0.5rem, var(--band-clear-right, 0px));
 }
 
 .linear [data-title-row="up"] [data-pane-tabs][data-top-band] > [data-pane-group-menu] {
-	margin-block-end: 0;
+  margin-block-end: 0;
 }
 
 .linear [data-coding-app="desktop"] [data-pane-tabs] {
-	/* Size against each group's available width; keep the list content-sized so Add follows the last tab. */
-	container-type: inline-size;
+  /* Size against each group's available width; keep the list content-sized so Add follows the last tab. */
+  container-type: inline-size;
 
-	& [role="tablist"] {
-		align-items: center;
-		gap: 0;
-	}
+  & [role="tablist"] {
+    align-items: center;
+    gap: 0;
+  }
 
-	& [data-pane-tab] {
-		--pane-inset: 0.75rem;
-		inline-size: clamp(10.5rem, 32cqi, 12rem);
-		border-radius: 999px;
-		background: transparent;
-	}
+  & [data-pane-tab] {
+    --pane-inset: 0.75rem;
+    inline-size: clamp(10.5rem, 32cqi, 12rem);
+    border-radius: 999px;
+    background: transparent;
+  }
 
-	& [data-pane-tab] > [role="tab"] {
-		flex: 1 1 auto;
-		justify-content: flex-start;
-		gap: 0.5rem;
-		padding-inline: var(--pane-inset) 0.125rem;
-	}
+  & [data-pane-tab] > [role="tab"] {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    padding-inline: var(--pane-inset) 0.125rem;
+  }
 
-	/* The transcript is permanent. Its title has no icon or close slot to align with document tabs. */
-	& [data-pane-tab="transcript"] {
-		inline-size: auto;
-		min-inline-size: 4.25rem;
-		max-inline-size: 9rem;
-	}
+  /* The transcript is permanent. Its title has no icon or close slot to align with document tabs. */
+  & [data-pane-tab="transcript"] {
+    inline-size: auto;
+    min-inline-size: 4.25rem;
+    max-inline-size: 9rem;
+  }
 
-	& [data-pane-tab] > [role="tab"]:last-child {
-		justify-content: center;
-		padding-inline-end: var(--pane-inset);
-	}
+  & [data-pane-tab] > [role="tab"]:last-child {
+    justify-content: center;
+    padding-inline-end: var(--pane-inset);
+  }
 
-	& [data-pane-tab] > :has(> [data-pane-close]) {
-		margin-inline-end: 0.5rem;
-	}
+  & [data-pane-tab] > :has(> [data-pane-close]) {
+    margin-inline-end: 0.5rem;
+  }
 
-	@media (hover: hover) and (pointer: fine) {
-		& [data-pane-tab] [data-pane-close] {
-			inline-size: 1.5rem;
-			block-size: 1.5rem;
-			border-radius: 50%;
-		}
-	}
+  @media (hover: hover) and (pointer: fine) {
+    & [data-pane-tab] [data-pane-close] {
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      border-radius: 50%;
+    }
+  }
 
-	@media (forced-colors: none) {
-		--tab-edge: var(--linear-shadow, var(--semantic-color-border-secondary));
-		--linear-tab-inset: calc(50% - 0.875rem);
+  @media (forced-colors: none) {
+    --tab-edge: var(--linear-shadow, var(--semantic-color-border-secondary));
+    --linear-tab-inset: calc(50% - 0.875rem);
 
-		& [data-pane-tab]::before {
-			inset: var(--linear-tab-inset) 0;
-			border: none;
-			border-radius: inherit;
-		}
+    & [data-pane-tab]::before {
+      inset: var(--linear-tab-inset) 0;
+      border: none;
+      border-radius: inherit;
+    }
 
-		& [data-pane-tab] > [role="tab"] > span[aria-hidden="true"]:has(> svg) {
-			align-items: center;
-			justify-content: center;
-			inline-size: 1.375rem;
-			block-size: 1.125rem;
-			border-radius: 0.375rem;
-			background: var(--semantic-color-background-fill-ghost-neutral-hover);
-			box-shadow: inset 0 0 0 1px var(--linear-shadow);
-		}
+    & [data-pane-tab] > [role="tab"] > span[aria-hidden="true"]:has(> svg) {
+      align-items: center;
+      justify-content: center;
+      inline-size: 1.375rem;
+      block-size: 1.125rem;
+      border-radius: 0.375rem;
+      background: var(--semantic-color-background-fill-ghost-neutral-hover);
+      box-shadow: inset 0 0 0 1px var(--linear-shadow);
+    }
 
-		& [data-pane-tab] [data-pane-close]:not(:hover, :focus-visible) {
-			color: var(--semantic-color-text-secondary);
-		}
+    & [data-pane-tab] [data-pane-close]:not(:hover, :focus-visible) {
+      color: var(--semantic-color-text-secondary);
+    }
 
-		& [data-pane-tab] > [role="tab"] > span[aria-hidden="true"] > svg,
-		& [data-pane-tab] [data-pane-close] svg {
-			inline-size: 0.875rem;
-			block-size: 0.875rem;
-		}
+    & [data-pane-tab] > [role="tab"] > span[aria-hidden="true"] > svg,
+    & [data-pane-tab] [data-pane-close] svg {
+      inline-size: 0.875rem;
+      block-size: 0.875rem;
+    }
 
-		&:not([data-focused]) [data-pane-tab][data-active]::before {
-			background: var(--linear-tab-hover, var(--semantic-color-background-canvas));
-		}
+    &:not([data-focused]) [data-pane-tab][data-active]::before {
+      background: var(--linear-tab-hover, var(--semantic-color-background-canvas));
+    }
 
-		/* The pill sits inside the hit area. Draw focus on its visible edge, above the fill. */
-		& [data-pane-tab]:has(> [role="tab"]:focus-visible) {
-			outline: none;
-		}
+    /* The pill sits inside the hit area. Draw focus on its visible edge, above the fill. */
+    & [data-pane-tab]:has(> [role="tab"]:focus-visible) {
+      outline: none;
+    }
 
-		& [data-pane-tab]:has(> [role="tab"]:focus-visible)::before {
-			outline: 2px solid var(--semantic-color-focus-ring);
-			outline-offset: -2px;
-		}
-	}
+    & [data-pane-tab]:has(> [role="tab"]:focus-visible)::before {
+      outline: 2px solid var(--semantic-color-focus-ring);
+      outline-offset: -2px;
+    }
+  }
 }
 
 @media (forced-colors: none) {
-	/* Paint the track outside the scroller so its ends stay put. Add and the menu are siblings. */
-	.linear [data-coding-app="desktop"] [data-pane-tabs] > :has(> div > [role="tablist"]),
-	.linear [data-coding-strip] [role="tablist"]:has([data-coding-strip-views] > *) {
-		isolation: isolate;
-		position: relative;
+  /* Paint the track outside the scroller so its ends stay put. Add and the menu are siblings. */
+  .linear [data-coding-app="desktop"] [data-pane-tabs] > :has(> div > [role="tablist"]),
+  .linear [data-coding-strip] [role="tablist"]:has([data-coding-strip-views] > *) {
+    isolation: isolate;
+    position: relative;
 
-		&::before {
-			content: "";
-			position: absolute;
-			inset: var(--linear-tab-inset) 0;
-			border-radius: 999px;
-			background: var(--linear-tab-track, var(--semantic-color-background-fill-secondary));
-			box-shadow: var(--linear-raised);
-			pointer-events: none;
-			z-index: -1;
-		}
-	}
+    &::before {
+      content: "";
+      position: absolute;
+      inset: var(--linear-tab-inset) 0;
+      border-radius: 999px;
+      background: var(--linear-tab-track, var(--semantic-color-background-fill-secondary));
+      box-shadow: var(--linear-raised);
+      pointer-events: none;
+      z-index: -1;
+    }
+  }
 
-	.linear [data-coding-app="desktop"] [data-pane-tab]:not([data-active]):hover::before {
-		background: var(--linear-tab-hover, var(--semantic-color-background-fill-ghost-hover));
-		box-shadow: inset 0 0 0 1px var(--linear-shadow);
-	}
+  .linear [data-coding-app="desktop"] [data-pane-tab]:not([data-active]):hover::before {
+    background: var(--linear-tab-hover, var(--semantic-color-background-fill-ghost-hover));
+    box-shadow: inset 0 0 0 1px var(--linear-shadow);
+  }
 
-	.linear [data-coding-app="desktop"] [data-pane-tab][data-active]::before,
-	.linear [data-coding-strip] [data-coding-chip][data-active]::before {
-		background: var(--linear-tab-selected, var(--semantic-color-background-canvas));
-		box-shadow: inset 0 0 0 1px var(--linear-shadow);
-	}
+  .linear [data-coding-app="desktop"] [data-pane-tab][data-active]::before,
+  .linear [data-coding-strip] [data-coding-chip][data-active]::before {
+    background: var(--linear-tab-selected, var(--semantic-color-background-canvas));
+    box-shadow: inset 0 0 0 1px var(--linear-shadow);
+  }
 
-	/* Only idle neighbors need a divider; on phones Chat sits outside the scroller. */
-	.linear [data-coding-app="desktop"] [data-pane-tab]:not(:hover, [data-active]) + [data-pane-tab]:not(:hover, [data-active])::after,
-	.linear [data-coding-chip]:not(:hover, [data-active]) + [data-coding-chip]:not(:hover, [data-active])::after,
-	.linear [data-coding-chip]:not(:hover, [data-active]) + [data-coding-strip-views] > [data-coding-chip]:first-child:not(:hover, [data-active])::after {
-		content: "";
-		position: absolute;
-		inset-inline-start: 0;
-		inset-block-start: calc(50% - 0.5rem);
-		block-size: 1rem;
-		border-inline-start: 1px solid var(--linear-tab-divider, var(--semantic-color-border-edge));
-		pointer-events: none;
-	}
+  /* Only idle neighbors need a divider; on phones Chat sits outside the scroller. */
+  .linear
+    [data-coding-app="desktop"]
+    [data-pane-tab]:not(:hover, [data-active])
+    + [data-pane-tab]:not(:hover, [data-active])::after,
+  .linear [data-coding-chip]:not(:hover, [data-active]) + [data-coding-chip]:not(:hover, [data-active])::after,
+  .linear
+    [data-coding-chip]:not(:hover, [data-active])
+    + [data-coding-strip-views]
+    > [data-coding-chip]:first-child:not(:hover, [data-active])::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: calc(50% - 0.5rem);
+    block-size: 1rem;
+    border-inline-start: 1px solid var(--linear-tab-divider, var(--semantic-color-border-edge));
+    pointer-events: none;
+  }
 }
 
 @media (prefers-contrast: more) {
-	.linear :is([data-pane-tabs], [data-coding-strip]) {
-		--linear-tab-divider: var(--semantic-color-border-primary);
-		--linear-raised: inset 0 0 0 1px var(--semantic-color-border-primary);
-	}
+  .linear :is([data-pane-tabs], [data-coding-strip]) {
+    --linear-tab-divider: var(--semantic-color-border-primary);
+    --linear-raised: inset 0 0 0 1px var(--semantic-color-border-primary);
+  }
 }
 
 /* The outer toolbar owns the single rule. Keep the moving indicator on that rule. */
 .linear [data-debug-pane] > :first-child:has([data-debug-tab]) {
-	padding-block: 0;
-	align-items: center;
-	padding-inline: 0.75rem;
+  padding-block: 0;
+  align-items: center;
+  padding-inline: 0.75rem;
 }
 
 .linear [data-debug-pane] [role="tablist"] {
-	border-block-end-color: transparent;
-	gap: 0.875rem;
-	min-inline-size: max-content;
+  border-block-end-color: transparent;
+  gap: 0.875rem;
+  min-inline-size: max-content;
 }
 
 .linear [data-debug-pane] [data-debug-tab] {
-	font-size: 0.8125rem;
-	min-height: 2.5rem;
-	flex: none;
+  font-size: 0.8125rem;
+  min-height: 2.5rem;
+  flex: none;
 }
 
 .linear [data-debug-pane] [data-debug-tab][aria-selected="true"] {
-	font-weight: 500;
+  font-weight: 500;
 }
 
 .linear [data-debug-pane] > :last-child {
-	padding: 1.25rem 0.75rem;
-	gap: 1.75rem;
+  padding: 1.25rem 0.75rem;
+  gap: 1.75rem;
 }
 
 .linear [data-debug-pane] section > h3 {
-	font-size: 1rem;
-	font-weight: 600;
-	letter-spacing: -0.02em;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .linear [data-debug-pane] dl {
-	row-gap: 0.375rem;
+  row-gap: 0.375rem;
 }
 
 .linear [data-debug-pane] :is(th, td) {
-	padding-block: 0.375rem;
+  padding-block: 0.375rem;
 }
 
 .linear :is([data-transcript-quoted], [data-transcript-markdown] blockquote) {
-	position: relative;
-	background: transparent;
-	border-radius: 0;
-	padding: 0;
-	padding-inline-start: 1rem;
+  position: relative;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  padding-inline-start: 1rem;
 }
 
 /* Replace Elanor’s oversized opening glyph with a rule that survives forced colors. */
 .linear :is([data-transcript-quoted], [data-transcript-markdown] blockquote)::before {
-	content: "";
-	position: absolute;
-	inset-block: 0;
-	inset-inline-start: 0;
-	border-inline-start: 4px solid var(--linear-quote-rule, currentColor);
-	border-radius: 2px;
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-inline-start: 4px solid var(--linear-quote-rule, currentColor);
+  border-radius: 2px;
 }
 
 .linear [data-transcript-markdown] :is(p + blockquote, blockquote + p, blockquote + blockquote) {
-	margin-block-start: var(--semantic-dimension-space-flow-small);
+  margin-block-start: var(--semantic-dimension-space-flow-small);
 }
 
 .linear [data-transcript-quoted] {
-	margin-block: 0.5rem;
+  margin-block: 0.5rem;
 }
 
 /* Let the message’s Show more control handle long quotes instead of clipping them at two lines. */
 .linear [data-transcript-quoted] > div {
-	display: block;
-	-webkit-line-clamp: unset;
-	line-clamp: none;
-	overflow: visible;
-	overflow-wrap: anywhere;
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+  overflow: visible;
+  overflow-wrap: anywhere;
 }
 
 .linear [data-transcript-quoted]:first-child {
-	margin-block-start: 0;
+  margin-block-start: 0;
 }
 
 .linear [data-transcript-quoted]:last-child {
-	margin-block-end: 0;
+  margin-block-end: 0;
 }
 
 .linear [data-chip-kind="quote"] {
-	border-inline-start: 4px solid var(--linear-quote-rule, currentColor);
-	border-start-start-radius: 0.1875rem;
-	border-end-start-radius: 0.1875rem;
+  border-inline-start: 4px solid var(--linear-quote-rule, currentColor);
+  border-start-start-radius: 0.1875rem;
+  border-end-start-radius: 0.1875rem;
 }
 
 .linear [data-composer-footer] :is([data-linear-settings], [data-linear-usage]) {
-	display: flex;
-	align-items: center;
-	flex-wrap: wrap;
-	gap: 0.375rem;
-	min-inline-size: 0;
-	max-inline-size: 100%;
-	overflow: visible;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: visible;
 }
 
 .linear [data-linear-settings] > * {
-	min-inline-size: 0;
-	max-inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 .linear [data-linear-usage] {
-	margin-inline-start: auto;
-	font-variant-numeric: tabular-nums;
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Phones have a separate strip: Chat stays put while the remaining views scroll. */
 .linear [data-coding-strip] {
-	min-block-size: 2.75rem;
-	padding-inline: 0.5rem;
-	gap: 0.125rem;
-	background: var(--semantic-color-background-canvas);
+  min-block-size: 2.75rem;
+  padding-inline: 0.5rem;
+  gap: 0.125rem;
+  background: var(--semantic-color-background-canvas);
 }
 
 .linear [data-coding-strip] [role="tablist"],
 .linear [data-coding-strip-views] {
-	gap: 0;
+  gap: 0;
 }
 
 .linear [data-coding-strip] [data-coding-chip] {
-	block-size: 2.75rem;
-	background: transparent;
+  block-size: 2.75rem;
+  background: transparent;
 }
 
 .linear [data-coding-strip] [role="tab"] {
-	padding-inline-start: 0.875rem;
+  padding-inline-start: 0.875rem;
 }
 
 .linear [data-coding-strip] [role="tab"]:last-child {
-	padding-inline-end: 0.875rem;
+  padding-inline-end: 0.875rem;
 }
 
 .linear [data-coding-strip] [data-icon-button] {
-	min-block-size: 2.5rem;
-	min-inline-size: 2.5rem;
+  min-block-size: 2.5rem;
+  min-inline-size: 2.5rem;
 }
 
 @media (forced-colors: none) {
-	/* The native strip subtracts both fades from the width available for each phone tab. */
-	.linear [data-coding-strip-views]:has(> :nth-child(2)) {
-		--fade: 0.75rem;
-	}
+  /* The native strip subtracts both fades from the width available for each phone tab. */
+  .linear [data-coding-strip-views]:has(> :nth-child(2)) {
+    --fade: 0.75rem;
+  }
 
-	.linear [data-coding-strip]:has([data-coding-strip-views] > *) {
-		--linear-tab-inset: calc(50% - 1rem);
-	}
+  .linear [data-coding-strip]:has([data-coding-strip-views] > *) {
+    --linear-tab-inset: calc(50% - 1rem);
+  }
 
-	.linear [data-coding-strip] [data-coding-chip]::before {
-		inset: var(--linear-tab-inset) 0;
-		border: none;
-		border-radius: 999px;
-	}
+  .linear [data-coding-strip] [data-coding-chip]::before {
+    inset: var(--linear-tab-inset) 0;
+    border: none;
+    border-radius: 999px;
+  }
 
-	.linear [data-frame]:has([data-coding-strip]) > [data-top-bar="phone"] {
-		border-block-end-color: transparent;
-	}
+  .linear [data-frame]:has([data-coding-strip]) > [data-top-bar="phone"] {
+    border-block-end-color: transparent;
+  }
 }
 
 .linear [data-debug-pane] > :first-child > :has(> [role="tablist"]) {
-	flex: 1 1 8rem;
-	scrollbar-width: none;
+  flex: 1 1 8rem;
+  scrollbar-width: none;
 }
 
 @media (max-width: 48rem) {
-	.linear [data-debug-pane] > :last-child {
-		padding: 1rem 0.75rem;
-	}
+  .linear [data-debug-pane] > :last-child {
+    padding: 1rem 0.75rem;
+  }
 
-	.linear [data-debug-pane] [role="tablist"] {
-		gap: 0.75rem;
-	}
+  .linear [data-debug-pane] [role="tablist"] {
+    gap: 0.75rem;
+  }
 
-	.linear [data-debug-pane] [data-debug-tab] {
-		min-block-size: 2.75rem;
-	}
+  .linear [data-debug-pane] [data-debug-tab] {
+    min-block-size: 2.75rem;
+  }
 }
 
 .linear [data-coding-drawer-kept] {
-	--rail-inset: 0.75rem;
-	--rail-row-start: 0.5rem;
+  --rail-inset: 0.75rem;
+  --rail-row-start: 0.5rem;
 }
 
 .linear [data-coding-drawer-kept] :is([data-linear-home], [data-linear-workspace] select, [data-command-menu-button]) {
-	min-block-size: 2.5rem;
+  min-block-size: 2.5rem;
 }
 
 .linear [data-coding-drawer-kept] [data-coding-rail-foot] {
-	justify-content: space-between;
-	padding-inline-start: calc(var(--rail-inset) + var(--rail-row-start) + (var(--semantic-dimension-size-icon) - var(--semantic-dimension-size-medium)) / 2);
+  justify-content: space-between;
+  padding-inline-start: calc(
+    var(--rail-inset) + var(--rail-row-start) +
+      (var(--semantic-dimension-size-icon) - var(--semantic-dimension-size-medium)) / 2
+  );
 }
 
 /* Wide values scroll with their own table rather than pushing the entire inspector sideways. */
 .linear [data-debug-pane] section:has(> table) {
-	overflow-x: auto;
-	flex-shrink: 0;
+  overflow-x: auto;
+  flex-shrink: 0;
 }
 
 .linear [data-debug-pane] table {
-	min-inline-size: max-content;
+  min-inline-size: max-content;
 }
 
 .linear [data-debug-pane] :is(th, td):first-child {
-	padding-inline-start: 0;
+  padding-inline-start: 0;
 }
 
 .linear [data-debug-pane] :is(th, td):last-child {
-	padding-inline-end: 0;
+  padding-inline-end: 0;
 }
 
 /* Give the session and its project the full remaining width, one line each. */
 @container (width >= 4rem) {
-	.linear [data-standalone-phone-bar] [data-title-bar-title]:has([data-coding-title="session"]) {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
-		grid-template-rows: auto auto;
-		align-content: center;
-		gap: 0;
-	}
+  .linear [data-standalone-phone-bar] [data-title-bar-title]:has([data-coding-title="session"]) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 0;
+  }
 
-	.linear [data-standalone-phone-bar] [data-title-bar-title] > span:has([data-coding-title="session"]) {
-		grid-area: 1 / 2;
-		block-size: auto;
-		align-items: center;
-	}
+  .linear [data-standalone-phone-bar] [data-title-bar-title] > span:has([data-coding-title="session"]) {
+    grid-area: 1 / 2;
+    block-size: auto;
+    align-items: center;
+  }
 
-	.linear [data-standalone-phone-bar] [data-title-bar-title] > span:has([data-coding-title="session"])::before {
-		content: none;
-	}
+  .linear [data-standalone-phone-bar] [data-title-bar-title] > span:has([data-coding-title="session"])::before {
+    content: none;
+  }
 
-	.linear [data-standalone-phone-bar] [data-coding-title="session"] {
-		font-size: 1rem;
-		font-weight: 600;
-		line-height: 1.25;
-	}
+  .linear [data-standalone-phone-bar] [data-coding-title="session"] {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
 
-	/* The icon wrapper uses display: contents. An idle mark leaves no track width. */
-	.linear [data-standalone-phone-bar] [data-title-bar-title]:has([data-coding-title="session"]) [data-coding-title-mark] {
-		grid-area: 1 / 1 / 3 / 2;
-		margin-inline-end: 0.375rem;
-	}
+  /* The icon wrapper uses display: contents. An idle mark leaves no track width. */
+  .linear
+    [data-standalone-phone-bar]
+    [data-title-bar-title]:has([data-coding-title="session"])
+    [data-coding-title-mark] {
+    grid-area: 1 / 1 / 3 / 2;
+    margin-inline-end: 0.375rem;
+  }
 
-	.linear [data-standalone-phone-bar] [data-title-bar-title]:has([data-coding-title="session"]) > [data-title-bar-subtitle] {
-		display: block;
-		grid-area: 2 / 2;
-		min-inline-size: 0;
-		max-inline-size: 100%;
-		font-size: 0.75rem;
-		line-height: 1.25;
-	}
+  .linear
+    [data-standalone-phone-bar]
+    [data-title-bar-title]:has([data-coding-title="session"])
+    > [data-title-bar-subtitle] {
+    display: block;
+    grid-area: 2 / 2;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
 }
 
 /* In a chat-only session the title occupies the unused part of the strip.
  * The native Add action keeps its own hit area, focus handling and sheet. */
-.linear [data-frame]:has(> [data-standalone-phone-bar]):where(:has([data-coding-app="phone"] [data-coding-strip-views]:empty)):where(:has([data-coding-strip] > [data-coding-add]:last-child)) {
-	--linear-phone-bar: max(52px, 3.25rem);
-	position: relative;
+.linear
+  [data-frame]:has(> [data-standalone-phone-bar]):where(
+    :has([data-coding-app="phone"] [data-coding-strip-views]:empty)
+  ):where(:has([data-coding-strip] > [data-coding-add]:last-child)) {
+  --linear-phone-bar: max(52px, 3.25rem);
+  position: relative;
 
-	& > [data-standalone-phone-bar] {
-		position: absolute;
-		inset-block-start: 0;
-		inset-inline-start: 0;
-		inline-size: calc(100% - max(48px, 3rem));
-		block-size: var(--linear-phone-bar);
-		border-block-end-color: var(--semantic-color-border-secondary);
-	}
+  & > [data-standalone-phone-bar] {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: calc(100% - max(48px, 3rem));
+    block-size: var(--linear-phone-bar);
+    border-block-end-color: var(--semantic-color-border-secondary);
+  }
 
-	& [data-coding-strip] {
-		block-size: var(--linear-phone-bar);
-		justify-content: flex-end;
-		padding-inline-end: 0.25rem;
-	}
+  & [data-coding-strip] {
+    block-size: var(--linear-phone-bar);
+    justify-content: flex-end;
+    padding-inline-end: 0.25rem;
+  }
 
-	& [data-coding-strip] > [role="tablist"] {
-		display: none;
-	}
+  & [data-coding-strip] > [role="tablist"] {
+    display: none;
+  }
 }
 
 .linear [data-coding-strip] > [data-coding-add] {
-	min-inline-size: 44px;
-	min-block-size: 44px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
 }
 
 @media (max-width: 48rem), (pointer: coarse) and (max-width: 68rem) {
-	.linear [data-main-foot] [data-composer-footer]:has([data-linear-settings]) {
-		padding: 0.25rem 0.5rem;
-		gap: 0.25rem;
-		min-block-size: 2.625rem;
-	}
+  .linear [data-main-foot] [data-composer-footer]:has([data-linear-settings]) {
+    padding: 0.25rem 0.5rem;
+    gap: 0.25rem;
+    min-block-size: 2.625rem;
+  }
 
-	.linear [data-main-foot] [data-linear-settings]:not(:has([data-error-line])) {
-		flex: 1 1 9rem;
-		flex-wrap: nowrap;
-		gap: 0.25rem;
-	}
+  .linear [data-main-foot] [data-linear-settings]:not(:has([data-error-line])) {
+    flex: 1 1 9rem;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+  }
 
-	.linear [data-main-foot] [data-linear-settings] > [data-providers-model-trigger] {
-		flex-shrink: 1;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
+  .linear [data-main-foot] [data-linear-settings] > [data-providers-model-trigger] {
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
-	.linear [data-main-foot] [data-linear-settings] > :not([data-providers-model-trigger]) {
-		flex-shrink: 0;
-	}
+  .linear [data-main-foot] [data-linear-settings] > :not([data-providers-model-trigger]) {
+    flex-shrink: 0;
+  }
 
-	.linear [data-main-foot] {
-		--dock-room: 0.875rem;
-	}
+  .linear [data-main-foot] {
+    --dock-room: 0.875rem;
+  }
 }
 
 @media (pointer: coarse) {
-	.linear [data-coding-sidebar]:not([data-collapsed]) [data-coding-rail] {
-		--semantic-dimension-size-medium: 2.5rem;
-	}
+  .linear [data-coding-sidebar]:not([data-collapsed]) [data-coding-rail] {
+    --semantic-dimension-size-medium: 2.5rem;
+  }
 
-	.linear [data-coding-row][aria-current="page"] [data-coding-row-name] {
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		-webkit-box-orient: vertical;
-		white-space: normal;
-		overflow-wrap: anywhere;
-		line-height: 1.3;
-	}
+  .linear [data-coding-row][aria-current="page"] [data-coding-row-name] {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+  }
 
-	.linear [data-coding-sidebar] :is([data-linear-home], [data-command-menu-button], [data-linear-workspace] select) {
-		min-block-size: 2.5rem;
-	}
+  .linear [data-coding-sidebar] :is([data-linear-home], [data-command-menu-button], [data-linear-workspace] select) {
+    min-block-size: 2.5rem;
+  }
 }
 
 .linear[data-linear-keyboard] [data-frame]:has([data-coding-app] [data-composer-field]:focus-within) {
-	position: fixed;
-	inset-inline: 0;
-	inset-block-start: var(--linear-visible-top);
-	--frame-block-size: var(--linear-visible-height);
-	block-size: var(--linear-visible-height);
-	min-block-size: 0;
+  position: fixed;
+  inset-inline: 0;
+  inset-block-start: var(--linear-visible-top);
+  --frame-block-size: var(--linear-visible-height);
+  block-size: var(--linear-visible-height);
+  min-block-size: 0;
 }
 
 .linear [data-main-foot] [data-composer][data-keyboard-up] [data-composer-field]:focus-within > :has([data-message]) {
-	max-block-size: clamp(3rem, calc(var(--linear-visible-height, 100dvh) * 0.33), 12rem);
+  max-block-size: clamp(3rem, calc(var(--linear-visible-height, 100dvh) * 0.33), 12rem);
 }
 
 /* The call plugin also hosts in-call microphone controls and removal notices here. */
 .linear [data-title-bar-item]:has(> [data-roam-call="header"] > button:only-child[data-semantic="neutral"][title]) {
-	display: none;
+  display: none;
 }
 
 /* A split button is a persistent choice, unlike the overflow menu on every session row. */
 .linear [data-coding-rail-actions] [data-coding-new-more] {
-	opacity: 1;
-	margin: 0;
-	inline-size: 1.875rem;
-	min-block-size: 1.75rem;
-	border-inline-start: 1px solid var(--semantic-color-border-edge);
-	border-start-start-radius: 0;
-	border-end-start-radius: 0;
+  opacity: 1;
+  margin: 0;
+  inline-size: 1.875rem;
+  min-block-size: 1.75rem;
+  border-inline-start: 1px solid var(--semantic-color-border-edge);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
 }
 
 @media (forced-colors: none) {
-	.linear [data-coding-new-more] svg {
-		display: none;
-	}
+  .linear [data-coding-new-more] svg {
+    display: none;
+  }
 
-	.linear [data-coding-new-more]::after {
-		content: "";
-		inline-size: 0.375rem;
-		block-size: 0.375rem;
-		border-right: 1.5px solid currentColor;
-		border-block-end: 1.5px solid currentColor;
-		transform: translateY(-0.0625rem) rotate(45deg);
-	}
+  .linear [data-coding-new-more]::after {
+    content: "";
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    border-right: 1.5px solid currentColor;
+    border-block-end: 1.5px solid currentColor;
+    transform: translateY(-0.0625rem) rotate(45deg);
+  }
 }
 
 @media (pointer: coarse), (max-width: 48rem) {
-	.linear [data-coding-rail-actions] [data-coding-new-more] {
-		inline-size: 2.5rem;
-		min-block-size: 2.5rem;
-	}
+  .linear [data-coding-rail-actions] [data-coding-new-more] {
+    inline-size: 2.5rem;
+    min-block-size: 2.5rem;
+  }
 }
 
 /* Pending spawns are full message rows in Roam, even when several belong to one script. */
 .linear [data-row-key]:has([data-transcript-step-row="pi__subagents__tools__spawn"]) {
-	padding-block: 0;
+  padding-block: 0;
 }
 
 .linear [data-transcript-step-row="pi__subagents__tools__spawn"] {
-	--semantic-dimension-size-large: 2rem;
+  --semantic-dimension-size-large: 2rem;
 }
 
 @media (pointer: coarse) {
-	.linear [data-transcript-step-row="pi__subagents__tools__spawn"] {
-		--semantic-dimension-size-large: max(44px, 2rem);
-	}
+  .linear [data-transcript-step-row="pi__subagents__tools__spawn"] {
+    --semantic-dimension-size-large: max(44px, 2rem);
+  }
 }
 
 /* Match the centres of the tree's leading icons and trailing actions. */
 .linear [data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-foot] {
-	--semantic-dimension-size-icon: 1rem;
-	padding-inline: calc(var(--rail-inset) + var(--rail-row-start) + (var(--semantic-dimension-size-icon) - var(--semantic-dimension-size-small)) / 2);
+  --semantic-dimension-size-icon: 1rem;
+  padding-inline: calc(
+    var(--rail-inset) + var(--rail-row-start) +
+      (var(--semantic-dimension-size-icon) - var(--semantic-dimension-size-small)) / 2
+  );
 }
 
 .linear [data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-collapse] {
-	margin-inline-start: 0;
+  margin-inline-start: 0;
 }

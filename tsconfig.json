@@ -1,4 +1,9 @@
 {
-	"extends": "@earendil-works/pi-roam/tsconfig.plugin.json",
-	"include": ["src"]
+  "extends": "@earendil-works/pi-roam/tsconfig.plugin.json",
+  "include": ["src"],
+  "compilerOptions": {
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noFallthroughCasesInSwitch": true
+  }
 }
