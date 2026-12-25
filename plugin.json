@@ -1,0 +1,7 @@
+{
+	"name": "limouren.linear",
+	"version": "0.1.0",
+	"title": "Linear theme",
+	"description": "Linear-inspired navigation, tabs and conversation controls for desktop and mobile. Follows your appearance setting.",
+	"requires": ["pi.chrome", "pi.coding", "pi.transcript"]
+}

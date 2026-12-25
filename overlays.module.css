@@ -1,0 +1,159 @@
+/* Elanor mounts menus, sheets and pickers in portals outside the app frame. */
+.linear [role="menu"] {
+	min-inline-size: min(11.5rem, var(--available-width, 100vw));
+	padding: 0.3125rem;
+	--semantic-dimension-size-icon: 1rem;
+	--semantic-dimension-space-control-padding-inline-x-small: 0.5rem;
+	--semantic-font-weight-ui-selected: 500;
+	font: var(--semantic-typography-ui-secondary);
+
+	& :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]) {
+		border-radius: 0.375rem;
+		min-block-size: 1.875rem;
+		padding-block: 0.25rem;
+	}
+
+	& [role="separator"] {
+		inline-size: auto;
+		align-self: stretch;
+		margin: 0.25rem 0.375rem;
+	}
+}
+
+.linear :is([data-providers-models], [data-providers-levels], [data-side]:has(> [role="listbox"])) {
+	--semantic-typography-ui-label: 500 0.75rem/1.5 var(--semantic-font-family-ui);
+	font: var(--semantic-typography-ui-secondary);
+
+	& [role="option"] {
+		border-radius: 0.375rem;
+		min-block-size: 2rem;
+	}
+}
+
+.linear [data-providers-models][data-side] {
+	min-inline-size: min(17rem, var(--available-width, 100vw));
+}
+
+.linear [data-command-menu] {
+	--semantic-dimension-size-icon: 1rem;
+	--semantic-typography-ui-primary: var(--semantic-typography-ui-secondary);
+
+	& [data-command-group], & [role="listbox"] {
+		gap: 0.125rem;
+	}
+
+	& [data-command-group] > :first-child {
+		font-size: 0.75rem;
+		font-weight: 500;
+		padding: 0.5rem 0.625rem 0.25rem;
+	}
+
+	& [data-command-row] {
+		padding-block: 0.375rem;
+		padding-inline-start: 0.625rem;
+		min-block-size: 2.125rem;
+		border-radius: 0.4375rem;
+		gap: 0.625rem;
+	}
+}
+
+@media (width >= 48rem) {
+	.linear [data-command-menu] {
+		max-inline-size: 40rem;
+	}
+
+	.linear [data-command-menu] input {
+		font: 400 0.9375rem/1.5 var(--semantic-font-family-ui);
+	}
+}
+
+.linear :is([data-sheet-frame], [data-things-row-sheet], [role="dialog"]:has(> [data-things-drawer-handle]), [data-things-confirm], [data-pick-sheet], [data-me], [data-command-menu]) {
+	--semantic-typography-heading-app-4: 550 1.125rem/1.4 var(--semantic-font-family-ui);
+	--semantic-typography-heading-app-4-letter-spacing: -0.02em;
+	--semantic-typography-heading-app-5: 500 1rem/1.4 var(--semantic-font-family-ui);
+	--semantic-typography-heading-app-6: 500 0.9375rem/1.4 var(--semantic-font-family-ui);
+	--semantic-dimension-radius-small: 0.4375rem;
+}
+
+.linear [data-sheet-frame="modal"],
+.linear [data-things-confirm]:not([data-swipe-direction]) {
+	--semantic-dimension-space-padding-xxx-large: 1.5rem;
+	--semantic-dimension-space-gap-large: 1rem;
+}
+
+.linear [data-things-make-choices] {
+	--semantic-dimension-size-icon: 1rem;
+}
+
+.linear [data-figure-detail] {
+	padding: 0.875rem;
+	font: var(--semantic-typography-ui-secondary);
+	font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: none) {
+	.linear :is([role="menu"], [data-side]:has(> [role="listbox"]), [role="dialog"][data-side], [role="tooltip"], [data-figure-detail], [data-providers-models][data-side], [data-providers-levels]) {
+		background-color: var(--linear-float, var(--semantic-color-background-canvas));
+		border-color: var(--linear-edge, var(--semantic-color-border-edge));
+		border-radius: 0.625rem;
+		box-shadow: var(--semantic-shadow-popup);
+		--semantic-color-background-fill-secondary-hover: var(--semantic-color-background-fill-ghost-neutral-active);
+		--semantic-color-background-fill-secondary-active: var(--linear-tint);
+	}
+
+	.linear [role="menu"] {
+		--semantic-color-icon-primary: var(--semantic-color-text-secondary);
+	}
+
+	.linear [role="menu"] [aria-current="page"] {
+		font-weight: 500;
+		background-color: var(--semantic-color-background-fill-ghost-neutral-active);
+	}
+
+	.linear [role="menu"] [role="separator"] {
+		border-color: var(--linear-hairline);
+		background-color: var(--linear-hairline);
+	}
+
+	.linear :is([role="dialog"], dialog):not([data-swipe-direction], [data-side], [data-coding-drawer-kept]) {
+		border-radius: 0.875rem;
+		border-color: var(--semantic-color-border-edge);
+		box-shadow: var(--linear-modal-shadow, var(--semantic-shadow-popup));
+	}
+
+	.linear :is([data-sheet-frame="modal"], [data-command-menu], [data-things-confirm], [data-things-row-sheet], [data-pick-sheet]) {
+		background-color: var(--linear-float, var(--semantic-color-background-canvas));
+	}
+
+	.linear [role="dialog"]:has(> :is([data-things-drawer-handle], [data-command-handle])) {
+		border-start-start-radius: 1rem;
+		border-start-end-radius: 1rem;
+		--semantic-font-weight-ui-selected: 500;
+	}
+
+	.linear [role="dialog"]:has(> [data-things-drawer-handle]) [data-current] {
+		border-radius: 0.5rem;
+		background: var(--linear-tint);
+	}
+}
+
+@media (pointer: coarse), (width < 48rem) {
+	.linear [role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]),
+	.linear [data-command-menu] [data-command-row],
+	.linear :is([data-providers-models], [data-providers-levels], [data-side]:has(> [role="listbox"])) [role="option"] {
+		min-block-size: 44px;
+		font-size: 0.875rem;
+	}
+
+	.linear :is([data-sheet-frame], [data-providers-models], [data-command-menu], [data-things-row-sheet]) :is(input, textarea) {
+		font-size: max(1rem, 16px);
+	}
+}
+
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+	.linear [data-hierarchy="secondary"][data-semantic="neutral"]:not([data-icon-button]) {
+		--semantic-color-border-information: light-dark(#d5d5d9, #535357);
+		--semantic-color-text-information: var(--semantic-color-text-primary);
+		border-radius: 0.4375rem;
+	}
+}

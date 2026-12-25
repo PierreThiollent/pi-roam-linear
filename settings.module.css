@@ -1,0 +1,196 @@
+/* Query the nearest split container. Its name is local to Coding's CSS module. */
+@container (width >= 38rem) {
+	.linear [data-coding-place-settings][data-coding-split] {
+		grid-template-columns: clamp(16rem, 32%, 21rem) minmax(0, 1fr);
+		column-gap: 1rem;
+	}
+
+	.linear [data-coding-split] > [data-coding-settings-detail] {
+		border-inline-start-width: 1px;
+		padding-inline-start: clamp(1rem, 3cqi, 2rem);
+	}
+}
+
+.linear :is([data-things-workspace-settings], [data-things-thing-settings], [data-chrome-plugins], [data-chrome-plugin-view], [data-chrome-policy]) {
+	max-inline-size: 42.5rem;
+	--semantic-dimension-space-padding-xxx-large: 1.25rem;
+	--semantic-dimension-space-gap-medium: 0.625rem;
+}
+
+.linear :is([data-things-workspace-settings], [data-things-thing-settings]) > [data-things-head],
+.linear [data-chrome-plugins-app],
+.linear [data-me="modal"] h3:has(+ [data-me-close]) {
+	--semantic-typography-heading-app-6: 550 1.0625rem/1.4 var(--semantic-font-family-ui);
+	--semantic-typography-heading-app-6-letter-spacing: -0.02em;
+}
+
+.linear [data-me="modal"] nav {
+	--semantic-typography-ui-label: 450 0.75rem/1.5 var(--semantic-font-family-ui);
+	--semantic-dimension-space-padding-x-large: 0.625rem;
+	--semantic-dimension-size-icon: 1rem;
+
+	& > div > div {
+		color: var(--semantic-color-text-secondary);
+	}
+
+	& ul {
+		gap: 0.125rem;
+	}
+}
+
+.linear [data-me="modal"] :is([data-me-section], [data-me-sign-out]) {
+	font: var(--semantic-typography-ui-secondary);
+	border-radius: 0.4375rem;
+	min-block-size: 1.875rem;
+}
+
+.linear [data-me] [data-person-initial] + h2 {
+	font: 500 0.9375rem/1.4 var(--semantic-font-family-ui);
+}
+
+.linear [data-things-workspace-settings] > :is([data-things-list], [data-things-account], [data-things-this-pi]) {
+	--semantic-typography-ui-primary: var(--semantic-typography-ui-secondary);
+	--semantic-dimension-size-icon: 1rem;
+	--semantic-dimension-space-gap-medium: 0.5rem;
+	--semantic-dimension-radius-small: 0.4375rem;
+
+	@media (not (pointer: coarse)) and (min-width: 48rem) {
+		--semantic-dimension-size-large: 2rem;
+	}
+
+	@media (forced-colors: none) {
+		border-block: 0;
+
+		& > li {
+			border-block-end: 0;
+		}
+	}
+}
+
+@media (forced-colors: none) {
+	.linear [data-me-section][aria-current="page"],
+	.linear [data-things-list] [aria-current="page"] {
+		color: var(--semantic-color-text-primary);
+		background: var(--linear-tint, var(--semantic-color-background-fill-ghost-neutral-active));
+	}
+
+	.linear [data-things-list] > li > [aria-expanded="true"] {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+
+	.linear :is([data-preferences] > section, [data-me-profile], [data-sign-in-group]) > ul,
+	.linear :is([data-me-sections], [data-chrome-plugins-list]),
+	.linear [data-things-thing-settings] [data-things-awaits] ul:has(> li > :is([data-iconless], [data-tone], [data-more])),
+	.linear [data-radius-account] ul,
+	.linear [data-things-manage] {
+		box-sizing: border-box;
+		border: 1px solid var(--linear-edge, var(--semantic-color-border-secondary));
+		border-radius: 0.5rem;
+		background: var(--linear-float, var(--semantic-color-background-canvas));
+	}
+}
+
+.linear :is([data-preferences], [data-sign-ins], [data-me-shown=""]) {
+	--semantic-dimension-space-padding-xxx-large: 1.125rem;
+	--semantic-dimension-space-padding-small: 0.625rem;
+	--semantic-dimension-space-gap-medium: 0.625rem;
+}
+
+.linear [data-chrome-plugins-list] > li > a,
+.linear [data-chrome-plugins-check],
+.linear :is([data-radius-account], [data-radius-settings], [data-radius-this-device], [data-providers-settings], [data-terminals-machine]) li > [data-iconless] {
+	padding-block: 0.25rem;
+	overflow-wrap: anywhere;
+}
+
+.linear :is([data-chrome-plugins-app], [data-things-thing-settings], [data-me-shown]) :is([data-hierarchy="secondary"], [data-hierarchy="tertiary"]) {
+	font: var(--semantic-typography-ui-secondary);
+}
+
+/* Linked switches already reserve space in the link's padding. */
+.linear [data-chrome-plugins-list] a[data-aside] {
+	grid-template-columns: var(--semantic-dimension-size-icon) minmax(0, 1fr);
+}
+
+.linear [data-chrome-plugins-check] {
+	grid-template-columns: var(--semantic-dimension-size-icon) minmax(0, 1fr) auto;
+}
+
+.linear [data-chrome-plugins-check] button {
+	min-block-size: 1.75rem;
+	padding-inline: 0.625rem;
+}
+
+/* Leave the action its intrinsic width even when a machine name is long. */
+.linear :is([data-radius-machine], [data-terminals-kept]):has(button) {
+	grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* Row ends clip at the control's bounding box. Keep the keyboard ring inside it. */
+.linear :is([data-chrome-plugins-check], [data-radius-machine], [data-terminals-kept]) button:focus-visible {
+	outline-offset: calc(-1 * var(--semantic-dimension-border-width-focus-halo));
+}
+
+.linear [data-providers-advanced] {
+	margin-block: 0.25rem;
+}
+
+.linear :is([data-providers-config], [data-radius-account]) {
+	container-type: inline-size;
+}
+
+@container (width < 26rem) {
+	.linear [data-iconless]:has(input:is([data-providers-address-field], [data-radius-remote-name])) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.25rem;
+		padding-block: 0.5rem;
+
+		& input {
+			text-align: start;
+		}
+	}
+}
+
+@media (pointer: coarse), (width < 48rem) {
+	.linear [data-me="modal"] :is([data-me-section], [data-me-sign-out]),
+	.linear [data-chrome-plugins-check] button,
+	.linear :is([data-radius-add], [data-radius-remote-name-save], [data-providers-advanced], [data-providers-address-save]) {
+		min-block-size: 44px;
+	}
+
+	.linear :is([data-me-name-field], input[data-radius-remote-name], [data-providers-address-field]) {
+		font-size: max(1rem, 16px);
+	}
+}
+
+.linear [data-things-share-actions] {
+	--semantic-typography-heading-app-5: 500 0.9375rem/1.4 var(--semantic-font-family-ui);
+	--semantic-typography-heading-app-5-letter-spacing: -0.01em;
+}
+
+.linear [data-keys-editor] {
+	--semantic-dimension-space-padding-xxx-large: 1.25rem;
+	--semantic-dimension-space-gap-large: 0.75rem;
+}
+
+.linear [data-chrome-plugin-text] :is(h1, h2, h3) {
+	font-size: 1rem;
+	line-height: 1.4;
+	letter-spacing: -0.015em;
+	font-weight: 550;
+}
+
+.linear [data-chrome-plugin-text] h1 {
+	font-size: 1.25rem;
+}
+
+@media (forced-colors: none) {
+	.linear :is([data-things-thing-settings], [data-chrome-plugins-app], [data-things-workspace-settings]) [role="switch"] {
+		--semantic-color-background-switch-knob: white;
+		--semantic-color-background-switch: light-dark(#94949b, #74747d);
+	}
+
+	.linear [data-radius-account] {
+		gap: 0.5rem;
+	}
+}

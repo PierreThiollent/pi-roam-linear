@@ -1,0 +1,62 @@
+/* The returning greeting shares the first-run hero's space. Leave the logo and its fit alone. */
+.linear :is([data-home-welcome], [data-home-guest]) h1 {
+	font-size: 1.25rem;
+	font-weight: 500;
+	letter-spacing: -0.025em;
+	overflow-wrap: anywhere;
+}
+
+.linear [data-map] [data-app-tile] > [data-glyph] + span,
+.linear [data-act-head] > h2,
+.linear :is([data-sessions-first-login], [data-coding-inbox-empty], [data-terminals-empty], [data-terminals-nowhere]) h3,
+.linear :is([data-things-not-available], [data-things-app-cannot-show]) h2 {
+	font-size: 1rem;
+	font-weight: 500;
+	letter-spacing: -0.015em;
+}
+
+.linear [data-home-radius] h3 {
+	font-size: var(--semantic-typography-ui-primary-font-size);
+	font-weight: 500;
+}
+
+.linear :is([data-home-provider], [data-home-defaults-row], [data-home-add-provider], [data-home-radius]) span[aria-hidden] + span {
+	font-size: var(--semantic-typography-ui-primary-font-size);
+}
+
+.linear :is([data-home-provider], [data-home-defaults-row], [data-home-radius]) span[aria-hidden] + span > span,
+.linear [data-home-radius] > p,
+.linear [data-act-head] > h2 + span,
+.linear :is([data-home-models], [data-home-open-connected], [data-home-open-defaults], [data-home-add-providers]),
+.linear [data-files-drop] [data-files-entry],
+.linear :is([data-vcs-scope], [data-vcs-navigator], [data-markdown-documents-comment]),
+.linear :is([data-terminals-switcher], [data-terminals-elsewhere]) {
+	font-size: var(--semantic-typography-ui-secondary-font-size);
+	font-weight: 400;
+}
+
+@supports (color: light-dark(white, black)) {
+	@media (forced-colors: none) {
+		.linear [data-map] [data-app-tile] {
+			--semantic-color-background-canvas: var(--linear-float);
+			--semantic-color-border-secondary: var(--linear-edge);
+		}
+
+		.linear :is([data-files-drop], [data-terminals-list]) [role="treeitem"][data-current] {
+			--semantic-color-background-fill-ghost-neutral-active: var(--linear-tint);
+		}
+
+		.linear :is([data-vcs-layout], [data-vcs-scope])[data-pressed] {
+			background: var(--linear-float);
+			box-shadow: var(--linear-raised);
+		}
+	}
+}
+
+.linear [data-tour-sentence] {
+	font-size: clamp(1.125rem, 2vw, 1.375rem);
+	font-weight: 500;
+	line-height: 1.35;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
