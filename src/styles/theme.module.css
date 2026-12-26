@@ -129,11 +129,6 @@ html:root.linear {
       border-radius: 50%;
     }
 
-    .linear [data-composer-send]:enabled:hover,
-    .linear [data-composer-below] [data-onboarding-show-around]:hover {
-      background-color: var(--semantic-color-background-fill-secondary);
-    }
-
     .linear [data-composer-field]:focus-within {
       border-color: var(--linear-editor-focus);
     }
@@ -293,6 +288,11 @@ html:root.linear {
 }
 
 @media (forced-colors: none) {
+  /* Elanor paints a second, icon-sized fill inside these two custom button shapes. */
+  .linear :is([data-composer-send], [data-coding-new-more])::before {
+    background: transparent;
+  }
+
   .linear [data-composer-field] [data-composer-send]:disabled {
     border-color: transparent;
     box-shadow: none;
@@ -303,6 +303,40 @@ html:root.linear {
     background: var(--semantic-color-text-primary);
     border: 3px solid var(--linear-float);
     box-shadow: none;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: var(--linear-accent);
+      }
+    }
+
+    &:active {
+      background-color: var(--semantic-color-text-secondary);
+    }
+  }
+
+  .linear [data-composer-below] [data-onboarding-show-around] {
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: var(--semantic-color-background-fill-secondary);
+      }
+    }
+
+    &:active {
+      background-color: var(--semantic-color-background-fill-secondary-active);
+    }
+  }
+}
+
+/* Elanor already handles finger presses. Keep keyboard activation instantaneous. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .linear [data-composer-send]:enabled,
+  .linear [data-composer-below] [data-onboarding-show-around] {
+    transition: scale 120ms cubic-bezier(0.23, 1, 0.32, 1);
+
+    &:active:not(:focus-visible) {
+      scale: 0.97;
+    }
   }
 }
 
@@ -406,6 +440,9 @@ html:root.linear {
   min-block-size: 2rem;
   border-radius: 0.4375rem;
   justify-self: start;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .linear [data-linear-home] span {
@@ -448,6 +485,9 @@ html:root.linear {
 .linear [data-coding-rail-actions] [data-coding-new][data-icon-start] {
   padding-inline: 0.3125rem 0.9375rem;
   gap: 0.25rem;
+  align-self: stretch;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
 }
 
 .linear [data-coding-rail-actions] > [data-command-menu-button] {
@@ -458,10 +498,31 @@ html:root.linear {
   background: var(--semantic-color-background-fill-ghost-neutral-hover);
 }
 
-.linear [data-linear-home]:hover,
-.linear [data-coding-rail-actions] > [data-command-menu-button]:hover,
-.linear [data-coding-rail-actions] > :has(> [data-coding-new]):hover {
-  background: var(--semantic-color-background-fill-ghost-neutral-active);
+/* The two halves do different things. Keep the shared surface still and mark just the target. */
+.linear [data-coding-rail-actions] {
+  @media (hover: hover) and (pointer: fine) {
+    & :is([data-linear-home], [data-command-menu-button]):hover {
+      background-color: var(--semantic-color-background-fill-ghost-neutral-active);
+    }
+
+    & :is([data-coding-new], [data-coding-new-more]):hover {
+      background-color: var(--semantic-color-background-fill-ghost-neutral-hover);
+    }
+  }
+
+  & > :has(> [data-coding-new]:focus-visible) {
+    outline: none;
+  }
+
+  & :is([data-coding-new], [data-coding-new-more]):focus-visible {
+    outline: 2px solid var(--semantic-color-focus-ring);
+    outline-offset: 0;
+  }
+
+  & :is([data-linear-home], [data-command-menu-button], [data-coding-new], [data-coding-new-more]):active,
+  & [data-coding-new-more][aria-expanded="true"] {
+    background-color: var(--semantic-color-background-fill-ghost-neutral-active);
+  }
 }
 
 .linear
@@ -498,8 +559,10 @@ html:root.linear {
   cursor: pointer;
 }
 
-.linear [data-linear-workspace] select:hover {
-  background-color: var(--semantic-color-background-fill-ghost-neutral-hover);
+@media (hover: hover) and (pointer: fine) {
+  .linear [data-linear-workspace] select:hover {
+    background-color: var(--semantic-color-background-fill-ghost-neutral-hover);
+  }
 }
 
 .linear [data-linear-workspace] option {
@@ -547,6 +610,7 @@ html:root.linear {
     inline-size: clamp(10.5rem, 32cqi, 12rem);
     border-radius: 999px;
     background: transparent;
+    transition: none;
   }
 
   & [data-pane-tab] > [role="tab"] {
@@ -645,9 +709,11 @@ html:root.linear {
     }
   }
 
-  .linear [data-coding-app="desktop"] [data-pane-tab]:not([data-active]):hover::before {
-    background: var(--linear-tab-hover, var(--semantic-color-background-fill-ghost-hover));
-    box-shadow: inset 0 0 0 1px var(--linear-shadow);
+  @media (hover: hover) and (pointer: fine) {
+    .linear [data-coding-app="desktop"] [data-pane-tab]:not([data-active]):hover::before {
+      background: var(--linear-tab-hover, var(--semantic-color-background-fill-ghost-hover));
+      box-shadow: inset 0 0 0 1px var(--linear-shadow);
+    }
   }
 
   .linear [data-coding-app="desktop"] [data-pane-tab][data-active]::before,
@@ -657,15 +723,12 @@ html:root.linear {
   }
 
   /* Only idle neighbors need a divider; on phones Chat sits outside the scroller. */
+  .linear [data-coding-app="desktop"] [data-pane-tab]:not([data-active]) + [data-pane-tab]:not([data-active])::after,
+  .linear [data-coding-chip]:not([data-active]) + [data-coding-chip]:not([data-active])::after,
   .linear
-    [data-coding-app="desktop"]
-    [data-pane-tab]:not(:hover, [data-active])
-    + [data-pane-tab]:not(:hover, [data-active])::after,
-  .linear [data-coding-chip]:not(:hover, [data-active]) + [data-coding-chip]:not(:hover, [data-active])::after,
-  .linear
-    [data-coding-chip]:not(:hover, [data-active])
+    [data-coding-chip]:not([data-active])
     + [data-coding-strip-views]
-    > [data-coding-chip]:first-child:not(:hover, [data-active])::after {
+    > [data-coding-chip]:first-child:not([data-active])::after {
     content: "";
     position: absolute;
     inset-inline-start: 0;
@@ -673,6 +736,15 @@ html:root.linear {
     block-size: 1rem;
     border-inline-start: 1px solid var(--linear-tab-divider, var(--semantic-color-border-edge));
     pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .linear :is([data-pane-tab], [data-coding-chip]):hover,
+    .linear [data-pane-tab]:hover + [data-pane-tab],
+    .linear [data-coding-chip]:hover + [data-coding-chip],
+    .linear [data-coding-chip]:hover + [data-coding-strip-views] > :first-child {
+      --linear-tab-divider: transparent;
+    }
   }
 }
 
@@ -870,10 +942,6 @@ html:root.linear {
   --rail-row-start: 0.5rem;
 }
 
-.linear [data-coding-drawer-kept] :is([data-linear-home], [data-linear-workspace] select, [data-command-menu-button]) {
-  min-block-size: 2.5rem;
-}
-
 .linear [data-coding-drawer-kept] [data-coding-rail-foot] {
   justify-content: space-between;
   padding-inline-start: calc(
@@ -984,9 +1052,29 @@ html:root.linear {
 
 @media (max-width: 48rem), (pointer: coarse) and (max-width: 68rem) {
   .linear [data-main-foot] [data-composer-footer]:has([data-linear-settings]) {
-    padding: 0.25rem 0.5rem;
     gap: 0.25rem;
-    min-block-size: 2.625rem;
+  }
+
+  /* Let the model name give way before the thinking level drops to a row of its own. */
+  .linear
+    [data-coding-start-composer]
+    [data-composer-footer]:has(> [data-providers-model-trigger] ~ [data-providers-thinking]) {
+    flex-wrap: nowrap;
+  }
+
+  /* The compact pickers extend their hit area with a pseudo-element that clips on truncated names. */
+  .linear [data-composer-footer] button:is([data-sessions-location], [data-providers-picker], [data-figure]) {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    touch-action: manipulation;
+  }
+
+  .linear [data-composer-footer] :is([data-providers-picker], [data-figure])::after {
+    inset-block: 0;
+  }
+
+  .linear [data-composer-footer] [data-figure] {
+    align-items: center;
   }
 
   .linear [data-main-foot] [data-linear-settings]:not(:has([data-error-line])) {
@@ -1022,10 +1110,6 @@ html:root.linear {
     white-space: normal;
     overflow-wrap: anywhere;
     line-height: 1.3;
-  }
-
-  .linear [data-coding-sidebar] :is([data-linear-home], [data-command-menu-button], [data-linear-workspace] select) {
-    min-block-size: 2.5rem;
   }
 }
 
@@ -1089,8 +1173,13 @@ html:root.linear {
 
 @media (pointer: coarse), (max-width: 48rem) {
   .linear [data-coding-rail-actions] [data-coding-new-more] {
-    inline-size: 2.5rem;
-    min-block-size: 2.5rem;
+    inline-size: max(44px, 2.5rem);
+  }
+
+  .linear [data-coding-rail-actions] :is([data-linear-home], [data-command-menu-button]),
+  .linear [data-coding-rail-actions] :is([data-coding-new], [data-coding-new-more]),
+  .linear [data-linear-workspace] select {
+    min-block-size: max(44px, 2.5rem);
   }
 }
 

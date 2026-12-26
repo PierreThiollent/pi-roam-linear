@@ -1,3 +1,4 @@
+import { useSessionTabs } from "@earendil-works/pi-roam/v1/web/coding";
 import type { ComposerFooterViewProps } from "@earendil-works/pi-roam/v1/web/transcript";
 import { useLayoutEffect, useRef } from "react";
 
@@ -48,6 +49,19 @@ export function DraftLayout() {
 }
 
 export function SessionControls({ location, pickers, figures }: ComposerFooterViewProps) {
+  // Adding a view changes the shown pane without focusing its tab. The dock shares its session's tab model.
+  const { area, shown } = useSessionTabs() ?? {};
+  useLayoutEffect(() => {
+    if (!area || !shown) return;
+    const frame = requestAnimationFrame(() => {
+      const tab = area.current?.querySelector(
+        `[data-pane-tabs][data-focused] [data-cut] [data-pane-tab="${CSS.escape(shown)}"]`,
+      );
+      tab?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [area, shown]);
+
   return (
     <>
       <div data-linear-settings="">
