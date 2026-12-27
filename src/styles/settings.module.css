@@ -92,7 +92,7 @@
     [data-things-awaits]
     ul:has(> li > :is([data-iconless], [data-tone], [data-more])),
   .linear [data-radius-account] ul,
-  .linear [data-things-manage] {
+  .linear [data-things-manage=""] {
     box-sizing: border-box;
     border: 1px solid var(--linear-edge, var(--semantic-color-border-secondary));
     border-radius: 0.5rem;

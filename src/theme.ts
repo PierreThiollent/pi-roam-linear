@@ -1,5 +1,7 @@
 import { useLayoutEffect } from "react";
 
+import { guardRestoredSheet } from "./sheet-history.ts";
+
 // Load the base theme before the surface overrides.
 import styles from "./styles/theme.module.css";
 import overlays from "./styles/overlays.module.css";
@@ -64,6 +66,7 @@ function revealFocusedTab(event: FocusEvent) {
 }
 
 export function LinearTheme() {
+  useLayoutEffect(guardRestoredSheet, []);
   useLayoutEffect(followKeyboard, []);
   useLayoutEffect(() => {
     document.addEventListener("focusin", revealFocusedTab);
