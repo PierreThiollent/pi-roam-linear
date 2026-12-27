@@ -1210,3 +1210,65 @@ html:root.linear {
 .linear [data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-collapse] {
   margin-inline-start: 0;
 }
+
+/* The desktop rail keeps its expanded tree mounted while collapsed. Scope the
+ * compact metrics to the two visible stacks, not the hidden tree or drawer. */
+.linear [data-coding-sidebar][data-collapsed] {
+  inline-size: 3rem;
+  padding-inline: 0;
+  padding-block: 0.5rem;
+
+  /* The otherwise transparent 1px divider offsets the icons by half a pixel. */
+  @media not (forced-colors: active) {
+    border-inline-end: 0;
+  }
+
+  & :is([data-coding-compact-top], [data-coding-rail-foot]) {
+    --semantic-dimension-size-icon: 1rem;
+    --semantic-dimension-size-small: 2rem;
+    --semantic-dimension-radius-small: 0.4375rem;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0;
+    border: 0;
+
+    & > :is([data-icon-button], [data-coding-rail-collapse], [data-coding-pi-mark]) {
+      inline-size: var(--semantic-dimension-size-small);
+      block-size: var(--semantic-dimension-size-small);
+      margin: 0;
+      border-radius: var(--semantic-dimension-radius-small);
+      color: var(--semantic-color-text-secondary);
+
+      &:is(:focus-visible, :active, [aria-pressed="true"]) {
+        color: var(--semantic-color-text-primary);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--semantic-color-text-primary);
+        }
+      }
+    }
+  }
+
+  /* IconButton and Sidebar.Trigger supply their own hover fills. Home is a link. */
+  & [data-coding-pi-mark] {
+    & svg rect {
+      fill: currentColor;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--semantic-color-background-fill-ghost-neutral-hover);
+      }
+    }
+
+    &:active {
+      background: var(--semantic-color-background-fill-ghost-neutral-active);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--semantic-color-focus-ring);
+    }
+  }
+}
