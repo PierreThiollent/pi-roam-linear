@@ -5,6 +5,7 @@ import { linearPlugin } from "./plugin.ts";
 
 export const messages = linearPlugin.messages({
   en: {
+    search: "Search or run a command…",
     home: "Home",
     workspace: "Workspace",
     visibility: "Show in sidebar",
@@ -12,7 +13,17 @@ export const messages = linearPlugin.messages({
     content: "Content",
     all: "All things",
   },
+  fr: {
+    search: "Recherche et commandes…",
+    home: "Accueil",
+    workspace: "Espace",
+    visibility: "Afficher dans la barre latérale",
+    none: "Espaces",
+    content: "Contenu",
+    all: "Tout",
+  },
   de: {
+    search: "Suchen oder Befehl ausführen…",
     home: "Startseite",
     workspace: "Arbeitsbereich",
     visibility: "In der Seitenleiste anzeigen",
@@ -21,6 +32,7 @@ export const messages = linearPlugin.messages({
     all: "Alle Dinge",
   },
   "zh-Hant": {
+    search: "搜尋或執行指令…",
     home: "首頁",
     workspace: "工作區",
     visibility: "側邊欄顯示項目",
@@ -29,6 +41,7 @@ export const messages = linearPlugin.messages({
     all: "所有項目",
   },
   "zh-Hans": {
+    search: "搜索或运行命令…",
     home: "首页",
     workspace: "工作区",
     visibility: "侧栏显示项目",
