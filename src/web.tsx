@@ -2,13 +2,14 @@ import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
 import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { Components, componentOf, pageHold, PiSettings } from "@earendil-works/pi-roam/v1/web";
 import { TitleBarView } from "@earendil-works/pi-roam/v1/web/chrome";
-import { CodingRailRows, CodingRailSections } from "@earendil-works/pi-roam/v1/web/coding";
+import { CodingRailRows, CodingRailSections, RailView } from "@earendil-works/pi-roam/v1/web/coding";
 import { composerPart, ComposerFooterView } from "@earendil-works/pi-roam/v1/web/transcript";
 
 import { DraftLayout, SessionControls } from "./composer.tsx";
 import { LinearHeader } from "./header.tsx";
 import { linearPlugin } from "./plugin.ts";
 import { ProjectMachine } from "./project-machine.tsx";
+import { LinearRail } from "./rail.tsx";
 import { SettingsSelection } from "./settings.tsx";
 import { messages, SidebarHome, WorkspaceTools } from "./sidebar.tsx";
 import { LinearTheme } from "./theme.ts";
@@ -26,6 +27,7 @@ export default defineFacet((_host, self) => {
     { slot: "body", part: linearPlugin.id("workspace"), order: 49, component: WorkspaceTools },
   ]);
   self.contribute(Components, [
+    componentOf(RailView, LinearRail, { replaces: true }),
     componentOf(TitleBarView, LinearHeader, { replaces: true }),
     componentOf(ComposerFooterView, SessionControls, { replaces: true }),
   ]);
