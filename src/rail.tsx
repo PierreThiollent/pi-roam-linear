@@ -4,6 +4,7 @@ import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import {
   AddIcon,
   AddThing,
+  CheckIcon,
   homePath,
   Menu,
   MoreHorizIcon,
@@ -23,7 +24,7 @@ import { MachineTree } from "./machine-tree.tsx";
 import { linearPlugin } from "./plugin.ts";
 import { ProjectMachine } from "./project-machine.tsx";
 import { favorites, Chevron, collapsed } from "./rail-state.tsx";
-import { messages } from "./sidebar.tsx";
+import { messages, SidebarHome, WorkspaceTools } from "./sidebar.tsx";
 
 import styles from "./styles/rail.module.css";
 function Star() {
@@ -97,6 +98,7 @@ function useRail(model: RailModel, ids: readonly WorkspaceId[], change: (id: Wor
 export function LinearRail({ model: base }: { model: RailModel }) {
   const { t } = useMessages(coding);
   const text = useMessageText();
+  const { t: label } = useMessages(messages);
   const [ids, set] = usePageSlot(favorites, base.root);
   const change = useMemo(
     () => (id: WorkspaceId) => set((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id])),
@@ -106,15 +108,22 @@ export function LinearRail({ model: base }: { model: RailModel }) {
   const { root, sections } = model;
   return (
     <nav className={styles.rail} data-coding-rail={root} aria-label={t("rail")}>
-      <div data-coding-rail-actions="">
-        <NewAction key={root} model={model} />
-        {sections.map(({ part, slot, component: Section }) =>
-          slot === "header" ? <Section key={part} root={root} model={model} /> : null,
-        )}
+      <div className={styles.toolbar} data-coding-rail-actions="">
+        <h2>{label("projects")}</h2>
+        <div className={styles.tools}>
+          <WorkspaceTools model={model} />
+          {sections.map(({ part, slot, component: Section }) =>
+            slot === "header" && part === "pi.coding.search" ? <Section key={part} root={root} model={model} /> : null,
+          )}
+          <NewAction key={root} model={model} />
+        </div>
       </div>
+      {sections.map(({ part, slot, component: Section }) =>
+        slot === "header" && part !== "pi.coding.search" ? <Section key={part} root={root} model={model} /> : null,
+      )}
       <div className={styles.browse} data-coding-browse="">
         {sections.map(({ part, slot, component: Section, title }) =>
-          slot === "body" ? (
+          slot === "body" && part !== "tenpi.pickup.shortcut" ? (
             <section data-coding-section={part} key={part}>
               {part === "pi.coding.pinned-section" && ids.length > 0 && (
                 <Favorites model={model} ids={ids} change={change} />
@@ -127,6 +136,12 @@ export function LinearRail({ model: base }: { model: RailModel }) {
               )}
             </section>
           ) : null,
+        )}
+      </div>
+      <div className={styles.shortcuts}>
+        <SidebarHome />
+        {sections.map(({ part, component: Section }) =>
+          part === "tenpi.pickup.shortcut" ? <Section key={part} root={root} model={model} /> : null,
         )}
       </div>
     </nav>
@@ -188,35 +203,32 @@ function Favorite({ model, row, remove }: { model: RailModel; row: RailRow; remo
 // kinds and AddThing sheet (including third-party make forms).
 function NewAction({ model }: { model: RailModel }) {
   const { t } = useMessages(coding);
+  const { t: label } = useMessages(messages);
   const facts = model.source.useFacts(model.root);
   const recommended = useRegistry(Recommended);
   const names = useNames();
   const icon = useKindIcon();
   const [adding, setAdding] = useState<KindName | null>();
-  if (facts.kind !== "ready" || !model.offersAny(facts.value)) return null;
-  const { makes, kind } = facts.value;
+  const rootFacts = facts.kind === "ready" ? facts.value : undefined;
+  const offered = model.offersAny(rootFacts);
+  const makes = rootFacts?.makes ?? [];
   const items = new Set<KindName | null>();
-  for (const row of recommended?.get(kind) ?? []) {
+  for (const row of rootFacts ? (recommended?.get(rootFacts.kind) ?? []) : []) {
     if (row.app !== undefined && row.app !== CodingApp) continue;
     for (const entry of row.kinds) if (makes.includes(entry.name)) items.add(entry.name);
   }
-  items.add(null);
+  if (offered) items.add(null);
   const choose = (key: KindName | null) =>
     key === SessionWorkspace.name ? navigate(homePath(["~new", model.root], CodingApp)) : setAdding(key);
   const close = () => setAdding(undefined);
   return (
     <div className={styles.newAction}>
-      <button
-        type="button"
-        data-coding-new=""
-        data-icon-start=""
-        onClick={() => choose(makes.includes(SessionWorkspace.name) ? SessionWorkspace.name : null)}
-      >
-        <AddIcon />
-        <span data-coding-new-label="">{t("new")}</span>
-      </button>
       <Menu.Root>
-        <Menu.Trigger aria-label={t("newMore")} data-coding-new-more="">
+        <Menu.Trigger
+          aria-label={`${t("newMore")} · ${label("visibility")}`}
+          title={label("visibility")}
+          data-coding-new-more=""
+        >
           <MoreHorizIcon />
         </Menu.Trigger>
         <Menu.Portal>
@@ -238,10 +250,32 @@ function NewAction({ model }: { model: RailModel }) {
                   </Menu.Item>
                 );
               })}
+              {offered && <Menu.Separator />}
+              {(["none", "content", "all"] as const).map((key) => (
+                <Menu.Item
+                  key={key}
+                  closeOnClick
+                  icon={model.thingsShown === key ? <CheckIcon /> : undefined}
+                  onClick={() => model.showThings(key)}
+                >
+                  {label(key)}
+                </Menu.Item>
+              ))}
             </Menu.Popup>
           </Menu.Positioner>
         </Menu.Portal>
       </Menu.Root>
+      {offered && (
+        <button
+          type="button"
+          data-coding-new=""
+          aria-label={t("new")}
+          title={makes.includes(SessionWorkspace.name) ? t("newSession") : t("newAny")}
+          onClick={() => choose(makes.includes(SessionWorkspace.name) ? SessionWorkspace.name : null)}
+        >
+          <AddIcon />
+        </button>
+      )}
       {adding !== undefined && (
         <AddThing
           workspace={model.root}

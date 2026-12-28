@@ -8,6 +8,10 @@ import styles from "./styles/rail.module.css";
 
 export const messages = linearPlugin.messages({
   en: {
+    projects: "Projects",
+    emptyProject: "No conversation yet",
+    working: "Working",
+    failed: "Failed",
     favorites: "Favorites",
     star: "Add to favorites",
     unstar: "Remove from favorites",
@@ -29,6 +33,10 @@ export const messages = linearPlugin.messages({
     all: "All things",
   },
   fr: {
+    projects: "Projets",
+    emptyProject: "Aucune conversation",
+    working: "En cours",
+    failed: "Échec",
     favorites: "Favoris",
     star: "Ajouter aux favoris",
     unstar: "Retirer des favoris",
@@ -50,6 +58,10 @@ export const messages = linearPlugin.messages({
     all: "Tout",
   },
   de: {
+    projects: "Projekte",
+    emptyProject: "Noch kein Gespräch",
+    working: "Aktiv",
+    failed: "Fehler",
     favorites: "Favoriten",
     star: "Zu Favoriten hinzufügen",
     unstar: "Aus Favoriten entfernen",
@@ -71,6 +83,10 @@ export const messages = linearPlugin.messages({
     all: "Alle Dinge",
   },
   "zh-Hant": {
+    projects: "專案",
+    emptyProject: "尚無對話",
+    working: "進行中",
+    failed: "失敗",
     favorites: "我的最愛",
     star: "加入我的最愛",
     unstar: "從我的最愛移除",
@@ -92,6 +108,10 @@ export const messages = linearPlugin.messages({
     all: "所有項目",
   },
   "zh-Hans": {
+    projects: "项目",
+    emptyProject: "暂无对话",
+    working: "进行中",
+    failed: "失败",
     favorites: "收藏",
     star: "加入收藏",
     unstar: "取消收藏",
@@ -125,51 +145,31 @@ export function SidebarHome() {
   );
 }
 
-const visibility = ["none", "content", "all"] as const;
-
 export function WorkspaceTools({ model }: { model: RailModel }) {
   const { t } = useMessages(messages);
   const [byMachine, toggle] = usePageSlot(grouped, model.root);
   return (
-    <div data-linear-workspace="">
-      <h3>{t("workspace")}</h3>
-      <button
-        type="button"
-        className={styles.toggle}
-        aria-pressed={byMachine}
-        title={t("byMachine")}
-        aria-label={t("byMachine")}
-        onClick={() => toggle(!byMachine)}
+    <button
+      type="button"
+      className={styles.toggle}
+      aria-pressed={byMachine}
+      title={t("byMachine")}
+      aria-label={t("byMachine")}
+      onClick={() => toggle(!byMachine)}
+    >
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        aria-hidden="true"
       >
-        <svg
-          width="15"
-          height="15"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.3"
-          aria-hidden="true"
-        >
-          <rect x="1.5" y="2" width="13" height="5" rx="1.5" />
-          <rect x="1.5" y="9" width="13" height="5" rx="1.5" />
-          <path d="M4 4.5h2M4 11.5h2" />
-        </svg>
-      </button>
-      <select
-        aria-label={t("visibility")}
-        title={t("visibility")}
-        value={model.thingsShown}
-        onChange={(event) => {
-          const choice = visibility[event.currentTarget.selectedIndex];
-          if (choice !== undefined) model.showThings(choice);
-        }}
-      >
-        {visibility.map((value) => (
-          <option key={value} value={value}>
-            {t(value)}
-          </option>
-        ))}
-      </select>
-    </div>
+        <rect x="1.5" y="2" width="13" height="5" rx="1.5" />
+        <rect x="1.5" y="9" width="13" height="5" rx="1.5" />
+        <path d="M4 4.5h2M4 11.5h2" />
+      </svg>
+    </button>
   );
 }

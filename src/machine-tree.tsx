@@ -1,4 +1,4 @@
-import { sessionOf, type Static, type WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { sessionOf, thingsMessages, type Static, type WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { Project } from "@earendil-works/pi-roam/v1/coding";
 import type { MachineId, MachineRow } from "@earendil-works/pi-roam/v1/environments";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
@@ -9,7 +9,7 @@ import { useConversationLocation } from "@earendil-works/pi-roam/v1/web/sessions
 import { memo, useCallback, useLayoutEffect, useMemo, useState } from "react";
 
 import { NewProject } from "./new-project.tsx";
-import { MachineIcon, useDevice, useProjectMachine } from "./project-machine.tsx";
+import { useDevice, useProjectMachine } from "./project-machine.tsx";
 import { Chevron, collapsed, grouped } from "./rail-state.tsx";
 import { messages } from "./sidebar.tsx";
 
@@ -48,7 +48,42 @@ const WatchSession = memo(function WatchSession(props: WatchProps) {
 
 export function MachineTree({ model, Places }: Tree) {
   const [enabled] = usePageSlot(grouped, model.root);
-  return enabled ? <Groups model={model} Places={Places} /> : <Places root={model.root} model={model} />;
+  const { t } = useMessages(thingsMessages);
+  const [expanded, toggle] = usePageSlot(collapsed, `${model.root}:global-open`);
+  const separate = model.rootPath.length === 1 && model.thingsShown === "all";
+  const tree = useMemo(() => (separate ? rootView(model, false) : model), [separate, model]);
+  const config = useMemo(() => (separate && expanded ? rootView(model, true) : null), [separate, expanded, model]);
+  return (
+    <>
+      {enabled ? <Groups model={tree} Places={Places} /> : <Places root={model.root} model={tree} />}
+      {separate && (
+        <section className={styles.global}>
+          <button type="button" className={styles.fold} onClick={() => toggle(!expanded)} aria-expanded={expanded}>
+            <Chevron />
+            {t("root")}
+          </button>
+          {config && <Places root={model.root} model={config} />}
+        </section>
+      )}
+    </>
+  );
+}
+
+// Keep the full native Global controls behind one disclosure. Do not change
+// the reader's visibility setting, the content rows, or nested project levels.
+function rootView(model: RailModel, config: boolean): RailModel {
+  return {
+    ...model,
+    level(held) {
+      const level = model.level(held);
+      return config && level.workspace === model.root ? { ...level, places: [], sessions: [] } : level;
+    },
+    things(...args) {
+      const result = model.things(...args);
+      if (result.kind !== "ready" || args[0] !== model.root) return result;
+      return config ? { ...result, content: [] } : { ...result, here: [], above: [], aboveCount: 0, hidden: [] };
+    },
+  };
 }
 
 function Groups({ model, Places }: Tree) {
@@ -147,7 +182,6 @@ function Group({
           title={`${machine.name} · ${status}`}
         >
           <Chevron />
-          <MachineIcon local={local} />
           <bdi>{name}</bdi>
           <span role="img" aria-label={status} className={styles.dot} data-offline={offline || undefined} />
           <span className={styles.count}>{count}</span>
@@ -194,10 +228,6 @@ function branchOf(model: RailModel, id: MachineId | undefined, assigned: Index):
         });
         return { kind: "ready", value: { ...value, present: id === undefined && value.present, children } };
       },
-    },
-    look(row) {
-      const look = model.look(row);
-      return id !== undefined && isProject(row) && row.path.at(-2) === model.root ? { ...look, line: undefined } : look;
     },
   };
 }
