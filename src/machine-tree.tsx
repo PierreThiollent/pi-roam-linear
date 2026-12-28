@@ -1,9 +1,11 @@
-import { type Static, type WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { sessionOf, type Static, type WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { Project } from "@earendil-works/pi-roam/v1/coding";
 import type { MachineId, MachineRow } from "@earendil-works/pi-roam/v1/environments";
+import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import { useMessages, usePageSlot } from "@earendil-works/pi-roam/v1/web";
 import type { CodingRailSection, RailModel, RailRow } from "@earendil-works/pi-roam/v1/web/coding";
 import { useMachines } from "@earendil-works/pi-roam/v1/web/environments";
+import { useConversationLocation } from "@earendil-works/pi-roam/v1/web/sessions";
 import { memo, useCallback, useLayoutEffect, useMemo, useState } from "react";
 
 import { NewProject } from "./new-project.tsx";
@@ -17,22 +19,30 @@ type Tree = { model: RailModel; Places: CodingRailSection["component"] };
 type Index = ReadonlyMap<WorkspaceId, MachineId>;
 type Machine = Static<typeof MachineRow>;
 
-// Keep the project location live even when its machine is folded. No SSH
-// connections, project paths or session transcripts are needed for grouping.
-const WatchProject = memo(function WatchProject({
-  workspace,
-  device,
-  report,
-}: {
+type WatchProps = {
   workspace: WorkspaceId;
-  device: MachineId | undefined;
   report: (workspace: WorkspaceId, id: MachineId | undefined) => void;
-}) {
-  const machine = useProjectMachine(workspace, device);
+};
+
+// Track locations while a machine is folded, without opening any transcripts.
+function useAssignment({ workspace, report }: WatchProps, machine: MachineId | undefined) {
   useLayoutEffect(() => {
     report(workspace, machine);
     return () => report(workspace, undefined);
   }, [report, workspace, machine]);
+}
+
+const WatchProject = memo(function WatchProject(props: WatchProps & { device: MachineId | undefined }) {
+  const machine = useProjectMachine(props.workspace, props.device);
+  useAssignment(props, machine);
+  return null;
+});
+
+// Standalone sessions can run anywhere, independently of Global's defaults.
+// A null choice explicitly means no location, not the local device.
+const WatchSession = memo(function WatchSession(props: WatchProps) {
+  const location = useConversationLocation(sessionOf(props.workspace), undefined);
+  useAssignment(props, location.kind === "ready" ? location.chosen?.machine : undefined);
   return null;
 });
 
@@ -65,7 +75,7 @@ function Groups({ model, Places }: Tree) {
     const byId = new Map<MachineId, Machine>();
     const assigned = new Map<WorkspaceId, MachineId>();
     for (const machine of machines ?? []) byId.set(machine.machine, machine);
-    for (const [project, id] of index) if (byId.has(id)) assigned.set(project, id);
+    for (const [workspace, id] of index) if (byId.has(id)) assigned.set(workspace, id);
     return {
       ordered: [...byId.values()].sort((a, b) => Number(b.machine === device) - Number(a.machine === device)),
       assigned,
@@ -73,12 +83,23 @@ function Groups({ model, Places }: Tree) {
   }, [machines, index, device]);
   if (!machines?.length || answer.kind !== "ready" || !answer.value.present)
     return <Places root={root} model={model} />;
-  const projects = model.level(answer.value).places.filter(isProject);
+  const level = model.level(answer.value);
+  const projects = level.places.filter(isProject);
+  const sessions = level.sessions.filter(
+    (row) =>
+      row.kind === "workspace" &&
+      row.workspaceKind === SessionWorkspace.name &&
+      row.presence.kind === "present" &&
+      row.presence.marks["pi.coding.pinned"] !== true,
+  );
   const canMake = facts.kind === "ready" && facts.value.makes.includes(Project.name);
   return (
     <div data-coding-places={root}>
       {projects.map(({ workspace }) => (
         <WatchProject key={workspace} workspace={workspace} device={device} report={report} />
+      ))}
+      {sessions.map(({ workspace }) => (
+        <WatchSession key={workspace} workspace={workspace} report={report} />
       ))}
       {groups.ordered.map((machine) => (
         <Group
@@ -146,8 +167,8 @@ function Group({
   );
 }
 
-// Partition only the displayed root. Machine branches show project children,
-// the final branch keeps sessions, content, other places and unresolved rows.
+// Only partition the displayed root. Projects and standalone sessions go to
+// their machine; the final branch keeps content, other places and unresolved rows.
 // Below the root the native section sees its original data, including pins,
 // path expansion, menus (which have their own unfiltered source) and renames.
 function Branch({ model, Places, id, assigned }: Tree & { id?: MachineId; assigned: Index }) {
@@ -166,7 +187,7 @@ function branchOf(model: RailModel, id: MachineId | undefined, assigned: Index):
         const { value } = result;
         const children = value.children?.filter((child) => {
           const target =
-            child.kind === Project.name && child.presence.kind === "present"
+            (child.kind === Project.name || child.kind === SessionWorkspace.name) && child.presence.kind === "present"
               ? assigned.get(child.workspace)
               : undefined;
           return target === id;
