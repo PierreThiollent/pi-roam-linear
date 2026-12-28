@@ -1,4 +1,4 @@
-import { homePath, PiMark, useLinkHref, useMessages, usePageSlot } from "@earendil-works/pi-roam/v1/web";
+import { useMessages, usePageSlot } from "@earendil-works/pi-roam/v1/web";
 import type { RailModel } from "@earendil-works/pi-roam/v1/web/coding";
 
 import { linearPlugin } from "./plugin.ts";
@@ -133,17 +133,6 @@ export const messages = linearPlugin.messages({
     all: "所有项目",
   },
 });
-
-export function SidebarHome() {
-  const href = useLinkHref();
-  const { t } = useMessages(messages);
-  return (
-    <a data-linear-home="" href={href(homePath([]))} aria-label={`Pi Roam — ${t("home")}`} title={t("home")}>
-      <PiMark size={18} />
-      <span>Pi Roam</span>
-    </a>
-  );
-}
 
 export function WorkspaceTools({ model }: { model: RailModel }) {
   const { t } = useMessages(messages);

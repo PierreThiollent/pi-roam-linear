@@ -24,7 +24,7 @@ import { MachineTree } from "./machine-tree.tsx";
 import { linearPlugin } from "./plugin.ts";
 import { ProjectMachine } from "./project-machine.tsx";
 import { favorites, Chevron, collapsed } from "./rail-state.tsx";
-import { messages, SidebarHome, WorkspaceTools } from "./sidebar.tsx";
+import { messages, WorkspaceTools } from "./sidebar.tsx";
 
 import styles from "./styles/rail.module.css";
 function Star() {
@@ -136,12 +136,6 @@ export function LinearRail({ model: base }: { model: RailModel }) {
               )}
             </section>
           ) : null,
-        )}
-      </div>
-      <div className={styles.shortcuts}>
-        <SidebarHome />
-        {sections.map(({ part, component: Section }) =>
-          part === "tenpi.pickup.shortcut" ? <Section key={part} root={root} model={model} /> : null,
         )}
       </div>
     </nav>
